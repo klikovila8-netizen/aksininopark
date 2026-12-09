@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аксиньино парк — питомник растений</title>
+<meta name="description" content="Питомник растений «Аксиньино парк»: растения, озеленение и уход за садом.">
+<style>
+:root{--green:#244b2c;--green2:#426b3d;--sage:#e8eee1;--cream:#fbfaf6;--ink:#243126;--muted:#69746a;--line:#e4e8df;--shadow:0 16px 42px #203b2514}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif}button,input{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}.top{position:sticky;top:0;z-index:20;background:#fffdf9ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:11px;min-width:220px}.brand svg{width:53px;height:53px}.brand strong{font: bold 27px Georgia,serif;color:var(--green);line-height:.95}.brand small{display:block;font:italic 12px Georgia;color:var(--muted);margin-top:5px}.links{display:flex;gap:7px;align-items:center}.links a,.navbtn{border:0;background:transparent;padding:11px 14px;border-radius:30px;color:#344437;font-size:14px}.links a:hover,.links a.active{background:var(--sage);color:var(--green)}.actions{display:flex;align-items:center;gap:10px}.phone{font-weight:700;white-space:nowrap;font-size:11px;line-height:1.45;color:var(--green)}.phone a{display:inline-block}.pill{border:0;border-radius:30px;padding:12px 19px;background:var(--green);color:white;box-shadow:0 5px 13px #244b2c24}.pill:hover{background:#183a20;transform:translateY(-1px)}.soft{background:var(--sage);color:var(--green);box-shadow:none}.iconbtn{position:relative;border:1px solid var(--line);background:#fff;border-radius:50%;width:43px;height:43px;color:var(--green);font-size:18px}.count{position:absolute;right:-4px;top:-5px;background:var(--green);color:white;border-radius:20px;min-width:19px;height:19px;font-size:11px;display:grid;place-items:center}.hero{min-height:510px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#102817e8 0%,#18331ac2 43%,#18331a20 100%),url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=2000&q=85') center/cover;color:#fff}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#14271942,transparent 45%);pointer-events:none}.hero .wrap{position:relative;z-index:1;padding:80px 0}.eyebrow{text-transform:uppercase;letter-spacing:2.5px;font-size:11px;color:#d4e5cb;font-weight:700}.hero h1{font:clamp(44px,6vw,76px)/.98 Georgia,serif;margin:16px 0 18px;max-width:660px}.hero p{font:20px/1.5 Georgia,serif;max-width:520px;color:#f1f5ed}.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.outline{border:1px solid #ffffffa6;background:#ffffff16;color:white;border-radius:30px;padding:12px 20px}.hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:#e8f0e5;font-size:14px}.hero-meta a{text-decoration:underline;text-underline-offset:3px}.section{padding:76px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.kicker{color:var(--green2);font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:700}.section h2{font:clamp(32px,4vw,46px)/1.1 Georgia,serif;color:var(--green);margin:8px 0}.sub{color:var(--muted);max-width:570px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:.25s}.card:hover{transform:translateY(-4px);box-shadow:0 20px 45px #203b2520}.photo{height:210px;background:#dfe8d8 center/cover;overflow:hidden}.photo img{width:100%;height:100%;display:block;object-fit:cover}.photo.photo-fallback{background:linear-gradient(135deg,#dce8d7,#9fb79b)}.cardbody{padding:20px}.card h3{font:24px Georgia,serif;color:var(--green);margin:0 0 7px}.card p{color:var(--muted);font-size:14px;min-height:42px;margin:0 0 15px}.price{font-weight:800;font-size:20px;color:var(--green)}.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}.add-cart-btn{touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}.mini{border:0;border-radius:25px;padding:10px 15px;background:var(--sage);color:var(--green);font-weight:700}.mini:hover{background:#d9e5d1}.services .photo{height:175px}.featureband{background:#eef2e9;padding:30px 0}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.feature{display:flex;gap:12px;align-items:center;color:var(--green);font:italic 17px Georgia}.feature b{font:25px Arial}.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}.aboutimg{height:390px;border-radius:24px;background:url('https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1000&q=85') center/cover}.aboutcopy p{color:var(--muted)}.contactbox{background:var(--green);color:white;border-radius:24px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px}.contactbox h2{color:white;margin:0 0 8px}.contactbox p{color:#dce8d7;margin:0}.contactbox a{white-space:nowrap}.reviews{background:#f0f3eb}.reviewlink{display:inline-flex;align-items:center;gap:10px;background:white;border-radius:30px;padding:14px 20px;color:var(--green);font-weight:700}.footer{background:#1b3521;color:#e9f0e5;padding:35px 0}.footerrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer small{color:#b9c9b5}.overlay{position:fixed;inset:0;background:#10201580;z-index:50;display:none;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:#fffdf9;border-radius:23px;padding:27px;box-shadow:0 24px 70px #0003}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal h2{font:30px Georgia,serif;color:var(--green);margin:0}.close{border:0;background:var(--sage);border-radius:50%;width:36px;height:36px;color:var(--green);font-size:20px}.field{display:block;margin:13px 0}.field span{display:block;font-size:13px;font-weight:700;color:#425344;margin-bottom:6px}.field input{width:100%;padding:13px 14px;border:1px solid #dce3d8;border-radius:12px;background:white;outline:none}.field input:focus{border-color:var(--green2);box-shadow:0 0 0 3px #426b3d18}.wide{width:100%;margin-top:10px}.muted{color:var(--muted);font-size:13px}.cartrow{display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line)}.cartrow strong{display:block}.qty{display:flex;gap:8px;align-items:center}.qty button{border:0;border-radius:50%;width:27px;height:27px;background:var(--sage);color:var(--green)}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:20px 0}.empty{text-align:center;color:var(--muted);padding:25px}.notice{padding:12px 14px;background:#edf4e9;color:var(--green);border-radius:12px;margin:12px 0;font-size:14px}.profilebox{background:var(--sage);border-radius:14px;padding:15px;margin:12px 0}.hamb{display:none}
+@media(max-width:900px){.links{display:none}.hamb{display:inline-block}.phone{display:none}.grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.nav{height:70px}.brand{min-width:0}.brand strong{font-size:22px}.brand small{font-size:10px}.brand svg{width:43px}.actions{gap:6px}.hero{min-height:520px}.hero .wrap{padding:65px 0}.hero p{font-size:18px}.section{padding:55px 0}.grid{grid-template-columns:1fr}.photo{height:220px}.aboutgrid{grid-template-columns:1fr}.aboutimg{height:260px}.features{grid-template-columns:1fr 1fr}.feature{font-size:14px}.contactbox{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}
+
+.cart-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.textbtn{border:0;background:transparent;color:var(--green);font:inherit;font-weight:700;padding:12px;cursor:pointer;width:100%}
+.cartrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #e4e9e1}
+.cartrow strong{display:block;line-height:1.35}
+.cartrow .qty{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+.cartrow .qty button{min-width:32px;min-height:32px;border:1px solid #d8e2d5;border-radius:9px;background:#f4f7f1;color:#244b2c;font-size:18px;cursor:pointer}
+.cartrow .qty .remove-item{background:#fff1ef;border-color:#f0d2cc;color:#a33}
+.iconbtn{position:relative}
+
+
+/* Responsive layout and interaction refinements */
+:root{scroll-padding-top:92px}
+html{overflow-x:hidden}
+body{overflow-x:hidden}
+button,a,input{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #88a77b;outline-offset:3px}
+.card{min-width:0;height:100%;display:flex;flex-direction:column}
+.cardbody{display:flex;flex:1;flex-direction:column}
+.cardbody>p{flex:1}
+.cardfoot{margin-top:auto;padding-top:12px;align-items:flex-end}
+.photo img{transition:transform .35s ease}
+.card:hover .photo img{transform:scale(1.035)}
+.hero{background-position:center;background-size:cover}
+.modal{overscroll-behavior:contain}
+.overlay{overscroll-behavior:contain}
+.cartrow .qty{flex-shrink:0}
+.contactbox>div{min-width:0}
+.contactbox a{overflow-wrap:anywhere}
+.mobile-menu{display:none}
+@media (min-width:901px){.hamb{display:none!important}.links{display:flex!important}}
+@media (min-width:601px) and (max-width:1100px){
+ .wrap{width:min(100% - 48px,1000px)}
+ .nav{gap:12px}.brand{min-width:190px}.brand strong{font-size:23px}
+ .links a{padding:10px 9px;font-size:13px}
+ .actions{gap:7px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero{min-height:470px}.hero .wrap{padding:68px 0}
+ .section{padding:64px 0}.aboutgrid{gap:26px}.aboutimg{height:340px}
+}
+@media (max-width:900px){
+ .nav{position:relative}
+ .links{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:30;background:#fffdf9;border:1px solid var(--line);border-radius:0 0 18px 18px;padding:10px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:3px}
+ .links.is-open{display:flex}
+ .links a{padding:13px 15px;border-radius:12px;font-size:15px}
+ .hamb{display:inline-grid;place-items:center}
+}
+@media (max-width:600px){
+ :root{scroll-padding-top:76px}
+ .wrap{width:calc(100% - 32px)}
+ .nav{height:68px;gap:8px}
+ .brand{gap:7px}.brand svg{width:38px;height:38px;flex:0 0 auto}.brand strong{font-size:19px}.brand small{font-size:9px;margin-top:3px}
+ .actions{gap:5px}.iconbtn{width:38px;height:38px;font-size:16px}.count{right:-3px;top:-4px}
+ .hero{min-height:570px;background-position:58% center}
+ .hero .wrap{padding:58px 0}.hero h1{font-size:clamp(43px,13vw,60px)}.hero p{font-size:17px;max-width:34ch}
+ .hero-buttons{align-items:stretch;flex-direction:column;max-width:320px}.hero-buttons a{text-align:center}
+ .hero-meta{gap:12px 16px;font-size:13px}
+ .section{padding:48px 0}.section-head{margin-bottom:22px;gap:10px}.section h2{font-size:34px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .photo{height:220px}.services .photo{height:205px}
+ .cardbody{padding:17px}.card h3{font-size:22px}.card p{min-height:0}
+ .cardfoot{align-items:center}.cardfoot .mini{padding:10px 13px;white-space:nowrap}
+ .features{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.feature{font-size:13px;gap:8px}.feature b{font-size:22px}
+ .aboutgrid{grid-template-columns:minmax(0,1fr);gap:22px}.aboutimg{height:250px}
+ .contactbox{padding:22px;border-radius:18px}.contactbox h2{font-size:30px}.contactbox>div:last-child{width:100%}.contactbox>div:last-child a{flex:1;text-align:center}
+ .reviewlink{max-width:100%;font-size:14px;padding:12px 15px}
+ .footerrow{flex-direction:column;gap:12px}
+ .overlay{padding:10px;align-items:flex-end}.modal{width:100%;max-height:min(88dvh,760px);border-radius:20px 20px 14px 14px;padding:20px}
+ .modal h2{font-size:26px}.cartrow{grid-template-columns:minmax(0,1fr);gap:10px}.cartrow .qty{justify-content:flex-end}
+ .cart-actions{flex-direction:column;align-items:stretch}.cart-actions>*{width:100%}
+}
+@media (max-width:360px){
+ .wrap{width:calc(100% - 24px)}.brand strong{font-size:17px}.brand svg{width:34px}
+ .iconbtn{width:35px;height:35px}.hero h1{font-size:42px}.cardfoot{align-items:flex-start;flex-direction:column}
+ .cardfoot .mini{width:100%}
+}
+.contact-hours,.bus-info{display:flex;align-items:center;gap:13px;margin-top:16px;padding:13px 15px;border:1px solid #ffffff30;border-radius:15px;background:#ffffff12;max-width:510px}
+.contact-hours .contact-symbol,.bus-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:#ffffff20;font-size:23px}
+.contact-hours strong,.contact-hours span,.bus-info strong,.bus-info span{display:block}
+.contact-hours strong,.bus-info strong{font-size:15px;color:#fff}
+.contact-hours div>span,.bus-info div>span{margin-top:2px;color:#dce8d7;font-size:13px;line-height:1.45}
+.bus-info{background:#e8eee1;border-color:#e8eee1;color:var(--green)}
+.bus-info .bus-icon{background:#d6e2ce}
+.bus-info strong{color:var(--green)}
+.bus-info div>span{color:#526653}
+@media(max-width:600px){.contact-hours,.bus-info{max-width:none;padding:12px}.contact-hours .contact-symbol,.bus-icon{width:38px;height:38px;flex-basis:38px}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="#home" aria-label="Аксиньино парк">
+<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M8 77 30 39l12 20 15-35 22 53" stroke="#426b3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 81h68M29 91h51" stroke="#244b2c" stroke-width="5" stroke-linecap="round"/><path d="M57 25 48 42h18L57 25ZM30 39 21 55h18L30 39ZM79 55l-8 15h16l-8-15Z" fill="#78966b"/></svg>
+<span><strong>Аксиньино парк</strong><small>Питомник растений</small></span></a>
+<nav class="links" id="mainNav" aria-label="Основная навигация"><a class="active" href="#home">Главная</a><a href="#services">Услуги</a><a href="#plants">Растения</a><a href="#reviews">Отзывы</a></nav>
+<div class="actions"><div class="phone">☎ <a href="tel:+79652300406">+7 (965) 230-04-06</a><br>☎ <a href="tel:+79031682363">+7 (903) 168-23-63</a><br>☎ <a href="tel:+79161735029">+7 (916) 173-50-29</a></div><button class="iconbtn" onclick="openModal('loginModal')" title="Личный кабинет">♙</button><button class="iconbtn" onclick="openCart()" title="Корзина">🛒<span class="count" id="cartCount">0</span></button><button type="button" class="iconbtn hamb" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">☰</button></div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div class="eyebrow">Питомник растений · Аксиньино</div><h1>Аксиньино<br>парк</h1><p>Создаём красоту, которая растёт. Подбираем растения, заботимся о садах и помогаем воплощать ваши идеи озеленения.</p><div class="hero-buttons"><a class="pill" href="#plants">Выбрать растения →</a><a class="outline" href="#contacts">Связаться с нами</a></div><div class="hero-meta"><span>✿ Растения для вашего сада</span><a href="https://t.me/Aksininopark" target="_blank" rel="noopener">↗ Telegram-канал</a><a href="https://max.ru/join/qyxHtE2wqKORPEhk9XMkr8zOsvuiz7CrU2S04z2uVg0" target="_blank" rel="noopener">↗ Канал в MAX</a><a href="https://yandex.ru/maps/org/aksinyino_park/85400515358?si=9nq1kvxt661daw7jgvpycdg5y4" target="_blank" rel="noopener">⌖ Как нас найти</a></div></div></section>
+<section class="section services" id="services"><div class="wrap"><div class="section-head"><div><div class="kicker">Что мы делаем</div><h2>Услуги питомника</h2><p class="sub">От идеи до ухоженного сада — профессионально и с любовью к растениям.</p></div></div><div class="grid" id="serviceGrid"><article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1558904541-eba0a7b3b9f8?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Устройство дорожек и подпорных стенок</h3><p>Устройство всех видов садовых дорожек и подпорных стенок.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">1 500 ₽</div><small class="muted">за 1 м²</small></div><button class="mini" onclick="addToCart('service',0)">＋ В корзину</button></div></div></article>
+<article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Устройство газона</h3><p>С черновой планировки, на подготовленную территорию, замена старого газона и ремонт покрытия.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">820 ₽</div><small class="muted">за 1 м²</small></div><button class="mini" onclick="addToCart('service',1)">＋ В корзину</button></div></div></article>
+<article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1558904541-eba0a7b3b9f8?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Благоустройство и озеленение</h3><p>Планировка, дренаж и ливневая канализация, дорожки, площадки, подпорные стенки, посадки, клумбы, рокарии и автополив.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">2 000 ₽</div><small class="muted">за 1 м²</small></div><button class="mini" onclick="addToCart('service',2)">＋ В корзину</button></div></div></article>
+<article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Все виды работ в саду</h3><p>Уход за деревьями и кустарниками, удобрения, защита от вредителей, обрезка, уход за газоном, аэрация, подсев и покос.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">35 000 ₽</div><small class="muted">за 1 день</small></div><button class="mini" onclick="addToCart('service',3)">＋ В корзину</button></div></div></article>
+<article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Удаление деревьев и корчёвка пней</h3><p>Удаление погибших деревьев и кустарников, удаление деревьев любой сложности и корчёвка пней.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">2 500 ₽</div><small class="muted">за 1 день</small></div><button class="mini" onclick="addToCart('service',4)">＋ В корзину</button></div></div></article>
+<article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Консультация агронома и ландшафтного дизайнера</h3><p>Консультация по уходу за растениями, озеленению и благоустройству участка. Консультация бесплатно; выезд специалиста — 1 500 ₽ за 1 час.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">1 500 ₽</div><small class="muted">за 1 час выезда</small></div><button class="mini" onclick="addToCart('service',5)">＋ В корзину</button></div></div></article>
+<article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1512428813834-c702c7702b78?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Посадка крупномерных деревьев</h3><p>Посадка крупномерных деревьев в зимний период.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">30 000 ₽</div><small class="muted">за 1 день</small></div><button class="mini" onclick="addToCart('service',6)">＋ В корзину</button></div></div></article>
+<article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Поставка растений из питомника</h3><p>Поставка деревьев и других растений напрямую из питомника.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">40 000 ₽</div><small class="muted">за 1 день</small></div><button class="mini" onclick="addToCart('service',7)">＋ В корзину</button></div></div></article>
+<article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Консультативные услуги</h3><p>Консультации по вопросам ландшафтного благоустройства с выездом на место и без выезда специалиста.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">5 000 ₽</div><small class="muted">за 1 день</small></div><button class="mini" onclick="addToCart('service',8)">＋ В корзину</button></div></div></article>
+<article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Уход за садом</h3><p>Уборка сада, внесение удобрений, обработка от вредителей, стрижка деревьев и кустарников, покос газона.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">15 000 ₽</div><small class="muted">за 1 день</small></div><button class="mini" onclick="addToCart('service',9)">＋ В корзину</button></div></div></article>
+<article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1558904541-eba0a7b3b9f8?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Работы по благоустройству</h3><p>Планировка территорий, дренаж, посадка деревьев и кустарников, монтаж полива, мощение дорожек и площадок, клумбы и газоны. Единицу измерения и цену следует подтвердить перед заказом.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">200 ₽</div><small class="muted">единица измерения уточняется</small></div><button class="mini" onclick="addToCart('service',10)">＋ В корзину</button></div></div></article></div></div></section>
+<section class="section" id="plants"><div class="wrap"><div class="section-head"><div><div class="kicker">Зелёная коллекция</div><h2>Растения в наличии</h2><p class="sub">Каталог растений питомника. Наличие и стоимость конкретных позиций уточняйте перед оформлением заказа.</p></div></div><div class="grid" id="plantGrid"><article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Растения и рассада цветов из питомника</h3><p>Саженцы напрямую из питомника, без посредников. Возможна доставка. Наличие и розничные цены отдельных видов нужно уточнять у питомника.</p><div class="cardfoot"><div><small class="muted">Цена</small><div class="price">5 000 ₽</div><small class="muted">цена требует подтверждения</small></div><button class="mini" onclick="addToCart('plant',0)">＋ В корзину</button></div></div></article></div></div></section>
+<section class="featureband"><div class="wrap features"><div class="feature"><b>❧</b><span>Забота о растениях<br>и вашем саде</span></div><div class="feature"><b>♧</b><span>Качественный<br>посадочный материал</span></div><div class="feature"><b>✳</b><span>Профессиональный<br>подход</span></div><div class="feature"><b>⌖</b><span>Удобное расположение<br>в Аксиньино</span></div></div></section>
+<section class="section"><div class="wrap aboutgrid"><div class="aboutimg" role="img" aria-label="Зелёные растения в питомнике"></div><div class="aboutcopy"><div class="kicker">О питомнике</div><h2>Растим красоту вместе</h2><p>«Аксиньино парк» — питомник для тех, кто хочет видеть вокруг больше зелени. Здесь можно подобрать декоративные деревья и кустарники, получить помощь с посадкой и уходом, а также заказать работы по благоустройству участка.</p><p>Мы помогаем выбрать растения с учётом особенностей участка и делимся рекомендациями по уходу.</p><a class="pill" href="#contacts">Задать вопрос</a></div></div></section>
+<section class="section reviews" id="reviews"><div class="wrap"><div class="kicker">Мнение клиентов</div><h2>Отзывы о нас</h2><p class="sub">Посмотрите впечатления и оценки посетителей на Яндекс Картах.</p><a class="reviewlink" href="https://yandex.ru/maps/org/aksinyino_park/85400515358?si=9nq1kvxt661daw7jgvpycdg5y4" target="_blank" rel="noopener">★ Читать отзывы на Яндексе ↗</a></div></section>
+<section class="section" id="contacts"><div class="wrap"><div class="contactbox"><div><h2>Давайте создадим ваш сад</h2><p>Позвоните нам или оставьте заявку — мы свяжемся с вами.</p><div style="margin-top:12px;line-height:1.9">☎ <a href="tel:+79652300406">+7 (965) 230-04-06</a><br>☎ <a href="tel:+79031682363">+7 (903) 168-23-63</a><br>☎ <a href="tel:+79161735029">+7 (916) 173-50-29</a></div><div class="contact-hours"><span class="contact-symbol" aria-hidden="true">◷</span><div><strong>Время работы</strong><span>Ежедневно с 9:00 до 17:00</span></div></div><p style="margin-top:14px">⌖ <a href="https://yandex.ru/maps/org/aksinyino_park/85400515358?si=9nq1kvxt661daw7jgvpycdg5y4" target="_blank" rel="noopener">Аксиньино парк, Москва, Западный административный округ, район Кунцево, отдельная площадка «Конезавод, ВТБ»</a></p><div class="bus-info"><span class="bus-icon" aria-hidden="true">🚌</span><div><strong>Удобно добраться на автобусе</strong><span>Выходите на остановке «Аксиньино» — от неё можно направиться к питомнику.</span></div></div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="outline" href="https://t.me/Aksininopark" target="_blank" rel="noopener">Telegram →</a><a class="outline" href="https://max.ru/join/qyxHtE2wqKORPEhk9XMkr8zOsvuiz7CrU2S04z2uVg0" target="_blank" rel="noopener">MAX →</a></div></div></div></section>
+</main>
+<footer class="footer"><div class="wrap footerrow"><div><strong style="font:25px Georgia">Аксиньино парк</strong><br><small>Питомник растений и ландшафтных решений</small></div><small>© 2026 Аксиньино парк. Все права защищены.</small></div></footer>
+
+<div class="overlay" id="cartModal" onclick="backdropClose(event,'cartModal')"><div class="modal"><div class="modalhead"><h2>Корзина</h2><button type="button" class="close" onclick="closeModal('cartModal')" aria-label="Закрыть корзину">×</button></div><div id="cartItems"></div><div class="total"><span>Итого</span><span id="cartTotal">0 ₽</span></div><div class="cart-actions"><button type="button" class="mini" onclick="clearCart()">Очистить корзину</button><button type="button" class="pill" onclick="openOrder()">Перейти к оформлению</button></div><button type="button" class="textbtn" onclick="closeModal('cartModal')">Продолжить покупки</button></div></div>
+<div class="overlay" id="orderModal" onclick="backdropClose(event,'orderModal')"><div class="modal"><div class="modalhead"><h2>Оформить заказ</h2><button class="close" onclick="closeModal('orderModal')">×</button></div><p class="muted">Оставьте контакты — мы свяжемся с вами для подтверждения заказа.</p><form id="orderForm"><label class="field"><span>ФИО:</span><input name="name" required placeholder="Иванов Иван Иванович"></label><label class="field"><span>Ваш номер телефона:</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label><label class="field"><span>Адрес электронной почты:</span><input name="email" type="email" inputmode="email" autocomplete="email" required placeholder="example@mail.ru"></label><label class="field"><span>Комментарий к заказу (необязательно)</span><input name="comment" placeholder="Удобное время для звонка"></label><button class="pill wide" type="submit">Отправить заявку</button></form><div class="notice">После отправки заявка поступит в базу заказов питомника. Мы свяжемся с вами для подтверждения.</div></div></div>
+<div class="overlay" id="loginModal" onclick="backdropClose(event,'loginModal')"><div class="modal"><div class="modalhead"><h2>Личный кабинет</h2><button class="close" onclick="closeModal('loginModal')">×</button></div><div id="loginContent"><p class="muted">Создайте профиль: укажите ФИО, телефон и электронную почту. В кабинете будет отображаться история ваших заказов.</p><form id="loginForm"><label class="field"><span>ФИО</span><input name="user" required placeholder="Иванов Иван Иванович"></label><label class="field"><span>Номер телефона</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label><label class="field"><span>Электронная почта</span><input name="mail" type="email" required placeholder="example@mail.ru"></label><button class="pill wide">Создать личный кабинет</button></form></div></div></div>
+<div class="overlay" id="messageModal" onclick="backdropClose(event,'messageModal')"><div class="modal"><div class="modalhead"><h2>Заявка отправлена</h2><button class="close" onclick="closeModal('messageModal')">×</button></div><div class="notice" id="messageText">Спасибо! Мы свяжемся с вами.</div><button class="pill wide" onclick="closeModal('messageModal')">Хорошо</button></div></div>
+<script>
+const services=[
+{name:'Устройство дорожек и подпорных стенок',desc:'Устройство всех видов садовых дорожек и подпорных стенок.',price:1500,unit:'за 1 м²',img:'https://images.unsplash.com/photo-1558904541-eba0a7b3b9f8?auto=format&fit=crop&w=900&q=80'},
+{name:'Устройство газона',desc:'С черновой планировки, на подготовленную территорию, замена старого газона и ремонт покрытия.',price:820,unit:'за 1 м²',img:'https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=900&q=80'},
+{name:'Благоустройство и озеленение',desc:'Планировка, дренаж и ливневая канализация, дорожки, площадки, подпорные стенки, посадки, клумбы, рокарии и автополив.',price:2000,unit:'за 1 м²',img:'https://images.unsplash.com/photo-1558904541-eba0a7b3b9f8?auto=format&fit=crop&w=900&q=80'},
+{name:'Все виды работ в саду',desc:'Уход за деревьями и кустарниками, удобрения, защита от вредителей, обрезка, уход за газоном, аэрация, подсев и покос.',price:35000,unit:'за 1 день',img:'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80'},
+{name:'Удаление деревьев и корчёвка пней',desc:'Удаление погибших деревьев и кустарников, удаление деревьев любой сложности и корчёвка пней.',price:2500,unit:'за 1 день',img:'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80'},
+{name:'Консультация агронома и ландшафтного дизайнера',desc:'Консультация по уходу за растениями, озеленению и благоустройству участка. На исходной странице указано: консультация бесплатно, выезд специалиста — 1 500 ₽ за 1 час.',price:1500,unit:'за 1 час выезда',img:'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80'},
+{name:'Посадка крупномерных деревьев',desc:'Посадка крупномерных деревьев в зимний период.',price:30000,unit:'за 1 день',img:'https://images.unsplash.com/photo-1512428813834-c702c7702b78?auto=format&fit=crop&w=900&q=80'},
+{name:'Поставка растений из питомника',desc:'Поставка деревьев и других растений напрямую из питомника.',price:40000,unit:'за 1 день',img:'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=80'},
+{name:'Консультативные услуги',desc:'Консультации по вопросам ландшафтного благоустройства с выездом на место и без выезда специалиста.',price:5000,unit:'за 1 день',img:'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=80'},
+{name:'Уход за садом',desc:'Уборка сада, внесение удобрений, обработка от вредителей, стрижка деревьев и кустарников, покос газона.',price:15000,unit:'за 1 день',img:'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80'},
+{name:'Работы по благоустройству',desc:'Планировка территорий, дренаж, посадка деревьев и кустарников, монтаж полива, мощение дорожек и площадок, клумбы и газоны. Единица измерения на исходном сайте отображается неоднозначно — уточните перед заказом.',price:200,unit:'единица измерения уточняется',img:'https://images.unsplash.com/photo-1558904541-eba0a7b3b9f8?auto=format&fit=crop&w=900&q=80'}
+];
+const plants=[
+{name:'Растения и рассада цветов из питомника',desc:'Саженцы напрямую из питомника, без посредников. Возможна доставка. В исходном каталоге отдельные виды растений и их розничные цены не отображаются — наличие и стоимость уточняются.',price:5000,unit:'стоимость на исходном сайте указана за 1 день',img:'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=80'}
+];
+function readStoredArray(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[]}catch(error){return []}}
+function readStoredObject(key){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value&&typeof value==='object'&&!Array.isArray(value)?value:null}catch(error){return null}}
+let cart=readStoredArray('ak_cart').filter(item=>item&&typeof item==='object'&&typeof item.id==='string'&&Number.isFinite(Number(item.price))&&Number(item.qty)>0).map(item=>({...item,price:Number(item.price),qty:Math.floor(Number(item.qty))}));
+const rub=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+const menuToggle=document.getElementById('menuToggle');
+const mainNav=document.getElementById('mainNav');
+if(menuToggle&&mainNav){
+ menuToggle.addEventListener('click',()=>{const opened=mainNav.classList.toggle('is-open');menuToggle.setAttribute('aria-expanded',String(opened));menuToggle.setAttribute('aria-label',opened?'Закрыть меню':'Открыть меню');menuToggle.textContent=opened?'×':'☰';});
+ mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mainNav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Открыть меню');menuToggle.textContent='☰';}));
+ document.addEventListener('click',event=>{if(!mainNav.contains(event.target)&&!menuToggle.contains(event.target)){mainNav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Открыть меню');menuToggle.textContent='☰';}});
+}
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){document.querySelectorAll('.overlay.show').forEach(modal=>modal.classList.remove('show'));if(mainNav&&menuToggle){mainNav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}}});
+
+function renderCards(){document.getElementById('serviceGrid').innerHTML=services.map((x,i)=>card(x,'service',i)).join('');document.getElementById('plantGrid').innerHTML=plants.map((x,i)=>card(x,'plant',i)).join('');}
+function card(x,type,i){return `<article class="card"><div class="photo"><img src="${x.img}" alt="${x.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback')"></div><div class="cardbody"><h3>${x.name}</h3><p>${x.desc}</p><div class="cardfoot"><div><small class="muted">${type==='service'?'Стоимость':'Цена'}</small><div class="price">${rub(x.price)}</div><small class="muted">${x.unit|| (type==='plant'?'за шт.':'')}</small></div><button type="button" class="mini add-cart-btn" data-type="${type}" data-index="${i}">＋ В корзину</button></div></div></article>`}
+function cartQuantity(){return cart.reduce((sum,item)=>sum+Math.max(0,Number(item.qty)||0),0);}
+function saveCart(){
+ localStorage.setItem('ak_cart',JSON.stringify(cart));
+ const badge=document.getElementById('cartCount');
+ if(badge) badge.textContent=String(cartQuantity());
+}
+document.addEventListener('click',function(e){
+ const btn=e.target.closest('.add-cart-btn');
+ if(!btn)return;
+ e.preventDefault();
+ const type=btn.dataset.type;
+ const index=Number(btn.dataset.index);
+ addToCart(type,index);
+});
+function addToCart(type,i){
+ const source=type==='plant'?plants:services;
+ const item=source[i];
+ if(!item){toast('Не удалось добавить позицию. Обновите страницу.');return;}
+ const id=type+'-'+i;
+ const found=cart.find(a=>a.id===id);
+ if(found) found.qty=(Number(found.qty)||0)+1;
+ else cart.push({id,name:item.name,price:Number(item.price)||0,unit:item.unit||'',qty:1,type});
+ saveCart();
+ if(document.getElementById('cartModal')?.classList.contains('show')) renderCart();
+ toast(item.name+' добавлено в корзину');
+}
+function toast(msg){const el=document.createElement('div');el.className='notice';el.textContent=msg;el.style.cssText='position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:80;box-shadow:var(--shadow)';document.body.appendChild(el);setTimeout(()=>el.remove(),2200);}
+function openCart(){renderCart();openModal('cartModal');}
+function renderCart(){
+ const el=document.getElementById('cartItems');
+ if(!el)return;
+ if(!cart.length){
+  el.innerHTML='<div class="empty">В корзине пока пусто.<br>Добавьте растения или услуги из каталога.</div>';
+ }else{
+  el.innerHTML=cart.map(item=>`<div class="cartrow">
+   <div><strong>${safeText(item.name)}</strong><small class="muted">${rub(item.price)} · ${item.type==='plant'?'растение':'услуга'}${item.unit?' · '+safeText(item.unit):''}</small><small class="muted">Сумма: ${rub(item.price*item.qty)}</small></div>
+   <div class="qty"><button type="button" aria-label="Уменьшить количество" onclick="changeQty('${item.id}',-1)">−</button><b>${item.qty}</b><button type="button" aria-label="Увеличить количество" onclick="changeQty('${item.id}',1)">+</button><button type="button" class="remove-item" aria-label="Удалить позицию" title="Удалить" onclick="removeItem('${item.id}')">×</button></div>
+  </div>`).join('');
+ }
+ const total=document.getElementById('cartTotal');
+ if(total) total.textContent=rub(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
+ saveCart();
+}
+function changeQty(id,delta){
+ const item=cart.find(entry=>entry.id===id);
+ if(!item)return;
+ item.qty=Math.max(0,(Number(item.qty)||0)+delta);
+ if(item.qty===0)cart=cart.filter(entry=>entry.id!==id);
+ saveCart();renderCart();
+}
+function removeItem(id){cart=cart.filter(entry=>entry.id!==id);saveCart();renderCart();toast('Позиция удалена из корзины');}
+function clearCart(){cart=[];saveCart();renderCart();toast('Корзина очищена');}
+function openOrder(){if(!cart.length){toast('Сначала добавьте товары или услуги в корзину');return;}closeModal('cartModal');openModal('orderModal');}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function backdropClose(e,id){if(e.target.id===id)closeModal(id)}
+function readOrders(){return readStoredArray('ak_orders');}
+function readUser(){return readStoredObject('ak_user');}
+function safeText(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+// Supabase: публичный ключ предназначен для браузера; доступ ограничен GRANT и RLS.
+const SUPABASE_REST_URL='https://jealemviluatwyluozva.supabase.co/rest/v1';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_eBwFKSOtwEbsXQJ1ecwxmA_MEDsQtgP';
+
+document.getElementById('orderForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!cart.length){toast('Корзина пуста. Добавьте товары или услуги.');return;}
+ const form=e.currentTarget;
+ const submitButton=form.querySelector('button[type="submit"]');
+ const originalButtonText=submitButton.textContent;
+ submitButton.disabled=true;
+ submitButton.textContent='Отправляем заказ…';
+ try{
+  const f=new FormData(form);
+  const customer={name:String(f.get('name')||'').trim(),phone:String(f.get('phone')||'').trim(),email:String(f.get('email')||'').trim()};
+  const orderItems=cart.map(x=>({id:x.id,name:x.name,price:Number(x.price),unit:x.unit||'',qty:Number(x.qty),type:x.type}));
+  const total=orderItems.reduce((sum,item)=>sum+item.price*item.qty,0);
+  const payload={
+   customer_name:customer.name,
+   phone:customer.phone,
+   email:customer.email||null,
+   delivery_address:null,
+   comment:String(f.get('comment')||'').trim()||null,
+   items:orderItems,
+   total:Number(total.toFixed(2))
+  };
+  const response=await fetch(SUPABASE_REST_URL+'/orders',{
+   method:'POST',
+   headers:{
+    'apikey':SUPABASE_PUBLISHABLE_KEY,
+    'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY,
+    'Content-Type':'application/json',
+    'Prefer':'return=minimal'
+   },
+   body:JSON.stringify(payload)
+  });
+  if(!response.ok){
+   let details='';
+   try{const problem=await response.json();details=problem.message||problem.details||problem.hint||'';}catch(_error){}
+   throw new Error(details||('Ошибка сервера Supabase ('+response.status+').'));
+  }
+  // Уведомляем через Supabase Edge Function после успешного сохранения заказа.
+  // Ошибка уведомления не отменяет заказ и не приводит к повторной отправке формы.
+  let notificationWarning='';
+  try{
+   const notificationPayload={
+    ...payload,
+    // Функция проверялась с массивом строк в поле items.
+    items:orderItems.map(item=>item.name+' — '+item.qty+' × '+rub(item.price)+(item.unit?' ('+item.unit+')':''))
+   };
+   const notificationResponse=await fetch('https://jealemviluatwyluozva.supabase.co/functions/v1/notify-order',{
+    method:'POST',
+    headers:{
+     'Content-Type':'application/json',
+     'apikey':SUPABASE_PUBLISHABLE_KEY,
+     'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY
+    },
+    body:JSON.stringify(notificationPayload)
+   });
+   if(!notificationResponse.ok){
+    let notificationDetails='';
+    try{notificationDetails=await notificationResponse.text();}catch(_error){}
+    notificationWarning=' Заказ сохранён, но уведомление не отправилось (ошибка функции '+notificationResponse.status+'). Проверьте notify-order в Supabase.';
+    console.error('Ошибка notify-order:',notificationResponse.status,notificationDetails);
+   }
+  }catch(notificationError){
+   notificationWarning=' Заказ сохранён, но не удалось связаться с функцией уведомлений. Проверьте подключение notify-order.';
+   console.error('Ошибка вызова notify-order:',notificationError);
+  }
+
+  const localOrder={date:new Date().toLocaleString('ru-RU'),customer,comment:payload.comment,items:orderItems,total};
+  const orders=readOrders();orders.push(localOrder);localStorage.setItem('ak_orders',JSON.stringify(orders));
+  const oldUser=readUser();
+  if(oldUser && String(oldUser.email||'').toLowerCase()===customer.email.toLowerCase()){
+   localStorage.setItem('ak_user',JSON.stringify({...oldUser,name:customer.name,phone:customer.phone,email:customer.email}));
+  }
+  document.getElementById('messageText').textContent='Спасибо, '+customer.name+'! Ваш заказ сохранён в питомнике. Мы свяжемся с вами для подтверждения.'+notificationWarning;
+  cart=[];saveCart();form.reset();closeModal('orderModal');openModal('messageModal');
+ }catch(error){
+  console.error('Ошибка отправки заказа:',error);
+  toast('Не удалось отправить заказ: '+(error.message||'проверьте интернет и попробуйте ещё раз'));
+ }finally{
+  submitButton.disabled=false;
+  submitButton.textContent=originalButtonText;
+ }
+});
+document.getElementById('loginForm').addEventListener('submit',e=>{
+ e.preventDefault();const f=new FormData(e.target);
+ const u={name:f.get('user'),phone:f.get('phone'),email:f.get('mail')};
+ localStorage.setItem('ak_user',JSON.stringify(u));showProfile();
+});
+function showProfile(){
+ const u=readUser();if(!u)return;
+ const orders=readOrders().filter(o=>String(o.customer?.email||'').toLowerCase()===String(u.email||'').toLowerCase());
+ const ordersHtml=orders.length?orders.slice().reverse().map((o,idx)=>{
+   const lines=(o.items||[]).map(item=>`<li>${safeText(item.name)} — ${item.qty} × ${rub(item.price)} ${safeText(item.unit||'')} = <b>${rub(item.qty*item.price)}</b></li>`).join('');
+   return `<div class="profilebox"><strong>Заказ №${orders.length-idx}</strong><p class="muted">${safeText(o.date||'Дата не указана')}</p><ul style="padding-left:20px;margin:10px 0">${lines||'<li>Состав заказа не указан</li>'}</ul><p style="margin:8px 0 0">Итого: <b>${rub(o.total||0)}</b></p>${o.comment?`<p class="muted">Комментарий: ${safeText(o.comment)}</p>`:''}</div>`;
+ }).join(''):'<div class="profilebox muted">Пока заказов нет. После оформления заказа он появится здесь.</div>';
+ document.getElementById('loginContent').innerHTML=`
+ <div class="profilebox"><div class="kicker">Мои данные</div><p><b>ФИО:</b> ${safeText(u.name)}</p><p><b>Номер телефона:</b> ${safeText(u.phone||'Не указан')}</p><p><b>Электронная почта:</b> ${safeText(u.email)}</p></div>
+ <div class="profilebox"><div class="kicker">История заказов</div><p style="font-size:22px;margin:8px 0"><b>${orders.length}</b> ${orders.length===1?'заказ':(orders.length>=2&&orders.length<=4?'заказа':'заказов')}</p>${ordersHtml}</div>
+ <p class="muted">Демонстрационный профиль и история заказов хранятся только в этом браузере на этом устройстве. Это не полноценная авторизация и данные не синхронизируются между устройствами.</p>
+ <button class="mini wide" onclick="logout()">Выйти из кабинета</button>`;
+}
+function renderLoginForm(){
+ document.getElementById('loginContent').innerHTML='<p class="muted">Создайте профиль: укажите ФИО, телефон и электронную почту. В кабинете будет отображаться история ваших заказов.</p><form id="loginForm"><label class="field"><span>ФИО</span><input name="user" required placeholder="Иванов Иван Иванович"></label><label class="field"><span>Номер телефона</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label><label class="field"><span>Электронная почта</span><input name="mail" type="email" required placeholder="example@mail.ru"></label><button class="pill wide">Создать личный кабинет</button></form>';
+ document.getElementById('loginForm').addEventListener('submit',loginSubmit);
+}
+function logout(){localStorage.removeItem('ak_user');renderLoginForm();}
+function loginSubmit(e){e.preventDefault();const f=new FormData(e.target);localStorage.setItem('ak_user',JSON.stringify({name:f.get('user'),phone:f.get('phone'),email:f.get('mail')}));showProfile();}
+renderCards();saveCart();renderCart();if(localStorage.getItem('ak_user'))showProfile();
+</script>
+</body></html>
