@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админ-панель — Аксиньино парк</title>
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#243128;background:#f4f6f2}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}
+header{background:#244b35;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:20px;margin:0}header small{opacity:.8}
+main{max-width:1100px;margin:28px auto;padding:0 16px}
+.panel{background:#fff;border:1px solid #e1e7df;border-radius:16px;padding:20px;box-shadow:0 5px 20px #1c33200a}
+.login{max-width:430px;margin:8vh auto}.field{display:block;width:100%;padding:12px 13px;border:1px solid #cbd5ca;border-radius:9px;margin:7px 0 15px;background:#fff}
+button{border:0;border-radius:9px;padding:11px 16px;background:#2e6946;color:#fff;cursor:pointer;font-weight:600}
+button.secondary{background:#e8eee8;color:#284a34}button:disabled{opacity:.55;cursor:wait}
+.muted{color:#69766b;font-size:13px}.error{color:#b42318;margin-top:12px}.success{color:#267344;margin-top:12px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar input{flex:1;min-width:190px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stat{background:#f4f7f2;border-radius:12px;padding:13px}.stat b{display:block;font-size:22px;margin-top:5px}
+.orders{display:grid;gap:12px}.order{border:1px solid #e1e7df;border-radius:12px;padding:15px;display:grid;grid-template-columns:1fr auto;gap:12px}
+.order h3{margin:0 0 6px;font-size:16px}.order p{margin:4px 0;font-size:14px}.order select{padding:9px;border:1px solid #cbd5ca;border-radius:8px;background:white}
+.detail{margin-top:10px;padding-top:10px;border-top:1px solid #e6ebe4;font-size:14px;white-space:pre-wrap}
+.hidden{display:none!important}.top-actions{display:flex;gap:8px;align-items:center}
+@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.order{grid-template-columns:1fr}.order select{width:100%}main{margin:16px auto}}
+</style>
+</head>
+<body>
+<header><div><h1>Аксиньино парк</h1><small>Панель управления заказами</small></div><div class="top-actions"><span id="who" class="muted" style="color:#e4eee5"></span><button id="logout" class="secondary hidden">Выйти</button></div></header>
+<main>
+<section id="login" class="panel login">
+<h2>Вход администратора</h2>
+<p class="muted">Войдите под учётной записью, которую вы добавили в Supabase.</p>
+<label for="email">Электронная почта</label><input id="email" class="field" type="email" autocomplete="username" required>
+<label for="password">Пароль</label><input id="password" class="field" type="password" autocomplete="current-password" required>
+<button id="loginBtn" style="width:100%">Войти</button><div id="loginMsg" role="status"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">Заказы</h2><p class="muted" style="margin:5px 0 0">Данные загружаются напрямую из Supabase.</p></div><button id="refresh" class="secondary">Обновить</button></div>
+<div class="stats">
+<div class="stat"><span class="muted">Всего</span><b id="totalCount">0</b></div>
+<div class="stat"><span class="muted">Новые</span><b id="newCount">0</b></div>
+<div class="stat"><span class="muted">В работе</span><b id="progressCount">0</b></div>
+<div class="stat"><span class="muted">Завершены</span><b id="doneCount">0</b></div>
+</div>
+<div class="toolbar"><input id="search" class="field" placeholder="Поиск по имени или телефону" style="margin:0"><select id="filter" class="field" style="max-width:220px;margin:0"><option value="">Все статусы</option><option value="new">Новые</option><option value="confirmed">Подтверждены</option><option value="in_progress">В работе</option><option value="completed">Завершены</option><option value="cancelled">Отменены</option></select></div>
+<div id="orders" class="orders"><p class="muted">Загрузка заказов…</p></div><div id="dashMsg" role="status"></div>
+</div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://jealemviluatwyluozva.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_eBwFKSOtwEbsXQJ1ecwxmA_MEDsQtgP";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+const statusNames = {new:"Новый",confirmed:"Подтверждён",in_progress:"В работе",completed:"Завершён",cancelled:"Отменён"};
+let allOrders = [];
+function msg(el,text,kind="error"){el.className=kind;el.textContent=text}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(v){return new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB"}).format(Number(v)||0)}
+function orderDate(v){return v?new Date(v).toLocaleDateString("ru-RU"):"—"}
+function orderTime(v){return v?new Date(v).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit",second:"2-digit"}):"—"}
+async function isAdmin(user){
+ const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(error) throw error; return !!data;
+}
+async function showSession(session){
+ if(!session){$("login").classList.remove("hidden");$("dashboard").classList.add("hidden");$("logout").classList.add("hidden");$("who").textContent="";return}
+ try{
+  const ok=await isAdmin(session.user);
+  if(!ok){await db.auth.signOut();msg($("loginMsg"),"У этой учётной записи нет прав администратора.");return}
+  $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logout").classList.remove("hidden");$("who").textContent=session.user.email||"Администратор";
+  await loadOrders();
+ }catch(e){msg($("dashMsg"),"Не удалось проверить права: "+e.message)}
+}
+async function loadOrders(){
+ $("orders").innerHTML='<p class="muted">Загружаем заказы…</p>';msg($("dashMsg"),"");
+ const {data,error}=await db.from("orders").select("id,customer_name,phone,email,delivery_address,comment,items,total,status,created_at").order("created_at",{ascending:false});
+ if(error){$("orders").innerHTML="";msg($("dashMsg"),"Ошибка загрузки: "+error.message);return}
+ allOrders=data||[];
+ $("totalCount").textContent=allOrders.length;
+ $("newCount").textContent=allOrders.filter(x=>x.status==="new").length;
+ $("progressCount").textContent=allOrders.filter(x=>x.status==="in_progress"||x.status==="confirmed").length;
+ $("doneCount").textContent=allOrders.filter(x=>x.status==="completed").length;
+ renderOrders();
+}
+function itemsText(items){
+ if(!Array.isArray(items)||!items.length)return "Состав заказа не указан";
+ return items.map(x=>`${x.name||x.title||x.product_name||"Товар"} — ${x.quantity??x.qty??1} шт. ${x.price!=null?"× "+money(x.price):""}`).join("\n");
+}
+function renderOrders(){
+ const q=$("search").value.trim().toLowerCase(), f=$("filter").value;
+ const rows=allOrders.filter(o=>(!f||o.status===f)&&(!q||`${o.customer_name} ${o.phone}`.toLowerCase().includes(q)));
+ if(!rows.length){$("orders").innerHTML='<p class="muted">Заказов по этому фильтру нет.</p>';return}
+ $("orders").innerHTML=rows.map(o=>`<article class="order">
+ <div><h3>Заказ · ${escapeHtml(o.customer_name)}</h3><p><b>${escapeHtml(money(o.total))}</b></p>
+ <p>Дата заказа: <b>${escapeHtml(orderDate(o.created_at))}</b></p>
+ <p>Время заказа: <b>${escapeHtml(orderTime(o.created_at))}</b></p>
+ <p>Телефон: <a href="tel:${escapeHtml(o.phone)}">${escapeHtml(o.phone)}</a></p>
+ <p>Статус: ${escapeHtml(statusNames[o.status]||o.status)}</p>
+ <details class="detail"><summary>Подробности заказа</summary>
+ <p>Email: ${escapeHtml(o.email||"—")}</p><p>Адрес: ${escapeHtml(o.delivery_address||"—")}</p>
+ <p>Комментарий: ${escapeHtml(o.comment||"—")}</p><p><b>Товары:</b>\n${escapeHtml(itemsText(o.items))}</p><p class="muted">ID: ${escapeHtml(o.id)}</p></details></div>
+ <div><label class="muted" for="s-${escapeHtml(o.id)}">Изменить статус</label><select id="s-${escapeHtml(o.id)}" data-order="${escapeHtml(o.id)}">
+ ${Object.entries(statusNames).map(([k,v])=>`<option value="${k}" ${o.status===k?"selected":""}>${v}</option>`).join("")}</select></div>
+ </article>`).join("");
+ document.querySelectorAll("[data-order]").forEach(sel=>sel.addEventListener("change",()=>updateStatus(sel.dataset.order,sel.value,sel)));
+}
+async function updateStatus(id,status,select){
+ select.disabled=true;
+ const {error}=await db.from("orders").update({status}).eq("id",id);
+ select.disabled=false;
+ if(error){msg($("dashMsg"),"Не удалось изменить статус: "+error.message);const old=allOrders.find(o=>o.id===id);if(old)select.value=old.status;return}
+ const old=allOrders.find(o=>o.id===id);if(old)old.status=status;
+ msg($("dashMsg"),"Статус заказа обновлён.","success");
+ $("totalCount").textContent=allOrders.length;
+ $("newCount").textContent=allOrders.filter(x=>x.status==="new").length;
+ $("progressCount").textContent=allOrders.filter(x=>x.status==="in_progress"||x.status==="confirmed").length;
+ $("doneCount").textContent=allOrders.filter(x=>x.status==="completed").length;
+ renderOrders();
+}
+$("loginBtn").addEventListener("click",async()=>{
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){msg($("loginMsg"),"Введите почту и пароль.");return}
+ $("loginBtn").disabled=true;msg($("loginMsg"),"Выполняется вход…","muted");
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ $("loginBtn").disabled=false;
+ if(error){msg($("loginMsg"),"Не удалось войти: "+error.message);return}
+ msg($("loginMsg"),"","success");await showSession(data.session);
+});
+$("logout").addEventListener("click",async()=>{await db.auth.signOut();await showSession(null)});
+$("refresh").addEventListener("click",loadOrders);
+$("search").addEventListener("input",renderOrders);$("filter").addEventListener("change",renderOrders);
+db.auth.getSession().then(({data})=>showSession(data.session));
+db.auth.onAuthStateChange((_event,session)=>{if(!session)showSession(null)});
+</script>
+</body>
+</html>
