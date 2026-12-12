@@ -133,22 +133,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #88a7
 <div class="overlay" id="loginModal" onclick="backdropClose(event,'loginModal')"><div class="modal"><div class="modalhead"><h2>Личный кабинет</h2><button class="close" onclick="closeModal('loginModal')">×</button></div><div id="loginContent"><p class="muted">Создайте профиль: укажите ФИО, телефон и электронную почту. В кабинете будет отображаться история ваших заказов.</p><form id="loginForm"><label class="field"><span>ФИО</span><input name="user" required placeholder="Иванов Иван Иванович"></label><label class="field"><span>Номер телефона</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label><label class="field"><span>Электронная почта</span><input name="mail" type="email" required placeholder="example@mail.ru"></label><button class="pill wide">Создать личный кабинет</button></form></div></div></div>
 <div class="overlay" id="messageModal" onclick="backdropClose(event,'messageModal')"><div class="modal"><div class="modalhead"><h2>Заявка отправлена</h2><button class="close" onclick="closeModal('messageModal')">×</button></div><div class="notice" id="messageText">Спасибо! Мы свяжемся с вами.</div><button class="pill wide" onclick="closeModal('messageModal')">Хорошо</button></div></div>
 <script>
-const services=[
-{name:'Устройство дорожек и подпорных стенок',desc:'Устройство всех видов садовых дорожек и подпорных стенок.',price:1500,unit:'за 1 м²',img:'https://images.unsplash.com/photo-1558904541-eba0a7b3b9f8?auto=format&fit=crop&w=900&q=80'},
-{name:'Устройство газона',desc:'С черновой планировки, на подготовленную территорию, замена старого газона и ремонт покрытия.',price:820,unit:'за 1 м²',img:'https://images.unsplash.com/photo-1592150621744-aca64f48394a?auto=format&fit=crop&w=900&q=80'},
-{name:'Благоустройство и озеленение',desc:'Планировка, дренаж и ливневая канализация, дорожки, площадки, подпорные стенки, посадки, клумбы, рокарии и автополив.',price:2000,unit:'за 1 м²',img:'https://images.unsplash.com/photo-1558904541-eba0a7b3b9f8?auto=format&fit=crop&w=900&q=80'},
-{name:'Все виды работ в саду',desc:'Уход за деревьями и кустарниками, удобрения, защита от вредителей, обрезка, уход за газоном, аэрация, подсев и покос.',price:35000,unit:'за 1 день',img:'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80'},
-{name:'Удаление деревьев и корчёвка пней',desc:'Удаление погибших деревьев и кустарников, удаление деревьев любой сложности и корчёвка пней.',price:2500,unit:'за 1 день',img:'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80'},
-{name:'Консультация агронома и ландшафтного дизайнера',desc:'Консультация по уходу за растениями, озеленению и благоустройству участка. На исходной странице указано: консультация бесплатно, выезд специалиста — 1 500 ₽ за 1 час.',price:1500,unit:'за 1 час выезда',img:'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80'},
-{name:'Посадка крупномерных деревьев',desc:'Посадка крупномерных деревьев в зимний период.',price:30000,unit:'за 1 день',img:'https://images.unsplash.com/photo-1512428813834-c702c7702b78?auto=format&fit=crop&w=900&q=80'},
-{name:'Поставка растений из питомника',desc:'Поставка деревьев и других растений напрямую из питомника.',price:40000,unit:'за 1 день',img:'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=80'},
-{name:'Консультативные услуги',desc:'Консультации по вопросам ландшафтного благоустройства с выездом на место и без выезда специалиста.',price:5000,unit:'за 1 день',img:'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=80'},
-{name:'Уход за садом',desc:'Уборка сада, внесение удобрений, обработка от вредителей, стрижка деревьев и кустарников, покос газона.',price:15000,unit:'за 1 день',img:'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80'},
-{name:'Работы по благоустройству',desc:'Планировка территорий, дренаж, посадка деревьев и кустарников, монтаж полива, мощение дорожек и площадок, клумбы и газоны. Единица измерения на исходном сайте отображается неоднозначно — уточните перед заказом.',price:200,unit:'единица измерения уточняется',img:'https://images.unsplash.com/photo-1558904541-eba0a7b3b9f8?auto=format&fit=crop&w=900&q=80'}
-];
-const plants=[
-{name:'Растения и рассада цветов из питомника',desc:'Саженцы напрямую из питомника, без посредников. Возможна доставка. В исходном каталоге отдельные виды растений и их розничные цены не отображаются — наличие и стоимость уточняются.',price:5000,unit:'стоимость на исходном сайте указана за 1 день',img:'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=80'}
-];
+let services=[];
+let plants=[];
 function readStoredArray(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[]}catch(error){return []}}
 function readStoredObject(key){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value&&typeof value==='object'&&!Array.isArray(value)?value:null}catch(error){return null}}
 let cart=readStoredArray('ak_cart').filter(item=>item&&typeof item==='object'&&typeof item.id==='string'&&Number.isFinite(Number(item.price))&&Number(item.qty)>0).map(item=>({...item,price:Number(item.price),qty:Math.floor(Number(item.qty))}));
@@ -163,6 +149,48 @@ if(menuToggle&&mainNav){
 document.addEventListener('keydown',event=>{if(event.key==='Escape'){document.querySelectorAll('.overlay.show').forEach(modal=>modal.classList.remove('show'));if(mainNav&&menuToggle){mainNav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}}});
 
 function renderCards(){document.getElementById('serviceGrid').innerHTML=services.map((x,i)=>card(x,'service',i)).join('');document.getElementById('plantGrid').innerHTML=plants.map((x,i)=>card(x,'plant',i)).join('');}
+ async function loadCatalog(){
+  try{
+    const response=await fetch(
+      `${SUPABASE_REST_URL}/catalog_items?select=item_type,name,description,price,unit,image_url&is_published=eq.true&availability=eq.available&order=sort_order.asc`,
+      {
+        headers:{
+          apikey:SUPABASE_PUBLISHABLE_KEY,
+          Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+        }
+      }
+    );
+
+    if(!response.ok) throw new Error(await response.text());
+
+    const items=await response.json();
+
+    services=items
+      .filter(x=>x.item_type==='service')
+      .map(x=>({
+        name:x.name,
+        desc:x.description||'',
+        price:Number(x.price||0),
+        unit:x.unit||'',
+        img:x.image_url||''
+      }));
+
+    plants=items
+      .filter(x=>x.item_type==='plant')
+      .map(x=>({
+        name:x.name,
+        desc:x.description||'',
+        price:Number(x.price||0),
+        unit:x.unit||'',
+        img:x.image_url||''
+      }));
+
+    renderCards();
+  }catch(error){
+    console.error('Ошибка загрузки каталога:',error);
+  }
+}
+ loadCatalog();
 function card(x,type,i){return `<article class="card"><div class="photo"><img src="${x.img}" alt="${x.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback')"></div><div class="cardbody"><h3>${x.name}</h3><p>${x.desc}</p><div class="cardfoot"><div><small class="muted">${type==='service'?'Стоимость':'Цена'}</small><div class="price">${rub(x.price)}</div><small class="muted">${x.unit|| (type==='plant'?'за шт.':'')}</small></div><button type="button" class="mini add-cart-btn" data-type="${type}" data-index="${i}">＋ В корзину</button></div></div></article>`}
 function cartQuantity(){return cart.reduce((sum,item)=>sum+Math.max(0,Number(item.qty)||0),0);}
 function saveCart(){
