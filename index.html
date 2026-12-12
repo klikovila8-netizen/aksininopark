@@ -190,7 +190,7 @@ function renderCards(){document.getElementById('serviceGrid').innerHTML=services
     console.error('Ошибка загрузки каталога:',error);
   }
 }
- loadCatalog();
+ 
 function card(x,type,i){return `<article class="card"><div class="photo"><img src="${x.img}" alt="${x.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback')"></div><div class="cardbody"><h3>${x.name}</h3><p>${x.desc}</p><div class="cardfoot"><div><small class="muted">${type==='service'?'Стоимость':'Цена'}</small><div class="price">${rub(x.price)}</div><small class="muted">${x.unit|| (type==='plant'?'за шт.':'')}</small></div><button type="button" class="mini add-cart-btn" data-type="${type}" data-index="${i}">＋ В корзину</button></div></div></article>`}
 function cartQuantity(){return cart.reduce((sum,item)=>sum+Math.max(0,Number(item.qty)||0),0);}
 function saveCart(){
@@ -361,6 +361,6 @@ function renderLoginForm(){
 }
 function logout(){localStorage.removeItem('ak_user');renderLoginForm();}
 function loginSubmit(e){e.preventDefault();const f=new FormData(e.target);localStorage.setItem('ak_user',JSON.stringify({name:f.get('user'),phone:f.get('phone'),email:f.get('mail')}));showProfile();}
-renderCards();saveCart();renderCart();if(localStorage.getItem('ak_user'))showProfile();
+loadCatalog();saveCart();renderCart();if(localStorage.getItem('ak_user'))showProfile();
 </script>
 </body></html>
