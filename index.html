@@ -209,7 +209,7 @@ document.addEventListener('click',function(e){
 function addToCart(type,i){
  const source=type==='plant'?plants:services;
  const item=source[i];
- if(!item){toast('Не удалось добавить позицию. Обновите страницу.');return;}
+if(!item){toast('Ошибка: тип='+type+', индекс='+i+', позиций='+source.length);return;}
  const id=type+'-'+i;
  const found=cart.find(a=>a.id===id);
  if(found) found.qty=(Number(found.qty)||0)+1;
