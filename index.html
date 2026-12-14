@@ -188,6 +188,7 @@ function renderCards(){document.getElementById('serviceGrid').innerHTML=services
     renderCards();
   }catch(error){
     console.error('Ошибка загрузки каталога:',error);
+    alert('Ошибка загрузки каталога: '+error.message);
   }
 }
  
