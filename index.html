@@ -183,7 +183,8 @@ function renderCards(){document.getElementById('serviceGrid').innerHTML=services
       {
         headers:{
           apikey:SUPABASE_PUBLISHABLE_KEY,
-          Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          'Accept-Profile':'public'
         }
       }
     );
@@ -233,7 +234,7 @@ async function loadPortfolio(){
  try{
   const response=await fetch(
    `${SUPABASE_REST_URL}/portfolio_projects?select=id,title,description,cover_image_url,sort_order&is_published=eq.true&order=sort_order.asc`,
-   {headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`}}
+   {headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,'Accept-Profile':'public'}}
   );
   if(!response.ok)throw new Error(await response.text());
   const projects=await response.json();
@@ -247,7 +248,7 @@ async function loadPortfolio(){
     try{
      const imageResponse=await fetch(
       `${SUPABASE_REST_URL}/portfolio_images?select=image_url&project_id=eq.${encodeURIComponent(project.id)}&order=sort_order.asc&limit=1`,
-      {headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`}}
+      {headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,'Accept-Profile':'public'}}
      );
      if(imageResponse.ok){
       const images=await imageResponse.json();
@@ -361,6 +362,7 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
     'apikey':SUPABASE_PUBLISHABLE_KEY,
     'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY,
     'Content-Type':'application/json',
+    'Content-Profile':'public',
     'Prefer':'return=minimal'
    },
    body:JSON.stringify(payload)
