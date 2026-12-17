@@ -24,7 +24,7 @@ button.secondary{background:#e8eee8;color:#284a34}button.danger{background:#a832
 .hidden{display:none!important}.top-actions{display:flex;gap:8px;align-items:center}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button.active{background:#244b35}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .wide{grid-column:1/-1}
-.item{grid-template-columns:100px 1fr auto;align-items:center}.project{border:1px solid #e1e7df;border-radius:12px;padding:15px;display:grid;grid-template-columns:150px 1fr;gap:14px}.project-cover{width:150px;height:120px;object-fit:cover;border-radius:9px;background:#eef2ec}.gallery{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.gallery figure{margin:0;width:105px}.gallery img{width:105px;height:80px;object-fit:cover;border-radius:8px}.gallery button{padding:6px 9px;font-size:12px;margin-top:5px}.project-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.project-tools input{max-width:260px}.project-form{margin-top:14px}.thumb{width:100px;height:85px;object-fit:cover;border-radius:9px;background:#eef2ec}
+.item{grid-template-columns:100px 1fr auto;align-items:center}.project{border:1px solid #e1e7df;border-radius:12px;padding:15px;display:grid;grid-template-columns:150px 1fr;gap:14px}.project-cover{width:150px;height:120px;object-fit:cover;border-radius:9px;background:#eef2ec}.gallery{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.gallery figure{margin:0;width:105px}.gallery img{width:105px;height:80px;object-fit:cover;border-radius:8px}.catalog-photo{position:relative}.catalog-photo button{display:block;width:100%;margin-top:5px}.catalog-photo img{display:block}.gallery button{padding:6px 9px;font-size:12px;margin-top:5px}.project-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.project-tools input{max-width:260px}.project-form{margin-top:14px}.thumb{width:100px;height:85px;object-fit:cover;border-radius:9px;background:#eef2ec}
 .actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.checkline{display:flex;gap:9px;align-items:center;margin:8px 0 16px}
 @media(max-width:650px){.project{grid-template-columns:1fr}.project-cover{width:100%;height:180px}.project-tools input{max-width:100%;width:100%}header{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.order,.item{grid-template-columns:1fr}.item .thumb{width:100%;height:160px}.order select{width:100%}main{margin:16px auto}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
 </style>
@@ -64,7 +64,7 @@ button.secondary{background:#e8eee8;color:#284a34}button.danger{background:#a832
 <div><label for="priceType">Тип цены</label><select id="priceType" class="field"><option value="fixed">Фиксированная</option><option value="from">От указанной суммы</option><option value="quote">По запросу</option></select></div>
 <div><label for="itemUnit">Единица измерения</label><input id="itemUnit" class="field" placeholder="например, за 1 м²"></div>
 <div><label for="availability">Наличие</label><select id="availability" class="field"><option value="available">Доступно</option><option value="unavailable">Нет в наличии</option></select></div>
-<div class="wide"><label for="itemImage">Фотография</label><input id="itemImage" class="field" type="file" accept="image/png,image/jpeg,image/webp"><div class="muted">Форматы: JPG, PNG или WEBP. Новое фото загрузится в хранилище catalog-images.</div><input type="hidden" id="currentImage"><img id="imagePreview" class="thumb hidden" alt="Предпросмотр"></div>
+<div class="wide"><label for="itemImage">Фотографии товара или услуги (можно выбрать несколько)</label><input id="itemImage" class="field" type="file" accept="image/png,image/jpeg,image/webp" multiple><div class="muted">JPG, PNG или WEBP. Все фотографии загрузятся в хранилище catalog-images. Первая фотография будет главной.</div><div id="itemImagePreview" class="gallery"></div><div id="existingItemImages" class="gallery"></div></div>
 </div>
 <label class="checkline"><input id="isPublished" type="checkbox" checked> Показывать на сайте</label>
 <div class="actions"><button type="submit" id="saveItem">Сохранить</button><button type="button" class="secondary" id="cancelEdit">Отмена</button></div><div id="formMsg" role="status"></div>
@@ -156,14 +156,22 @@ async function loadCatalog(){
  $("catalogList").innerHTML='<p class="muted">Загружаем каталог…</p>';msg($("catalogMsg"),"");
  const {data,error}=await db.from("catalog_items").select("id,item_type,name,description,price,price_type,unit,availability,image_url,is_published,sort_order").order("sort_order",{ascending:true}).order("name",{ascending:true});
  if(error){$("catalogList").innerHTML="";msg($("catalogMsg"),"Ошибка загрузки каталога: "+error.message);return}
- catalogItems=data||[];renderCatalog();
+ catalogItems=data||[];
+ const ids=catalogItems.map(x=>x.id);
+ if(ids.length){
+  const {data:photos,error:photoError}=await db.from("item_images").select("id,item_id,image_url,alt_text,sort_order").in("item_id",ids).order("sort_order",{ascending:true});
+  if(photoError){msg($("catalogMsg"),"Не удалось загрузить фотографии каталога: "+photoError.message);return}
+  const grouped={};(photos||[]).forEach(photo=>(grouped[photo.item_id]??=[]).push(photo));
+  catalogItems.forEach(item=>item.extraImages=grouped[item.id]||[]);
+ }
+ renderCatalog();
 }
 function renderCatalog(){
  const q=$("catalogSearch").value.trim().toLowerCase(),t=$("typeFilter").value;
  const rows=catalogItems.filter(x=>(!t||x.item_type===t)&&(!q||x.name.toLowerCase().includes(q)));
  if(!rows.length){$("catalogList").innerHTML='<p class="muted">Позиций не найдено.</p>';return}
  $("catalogList").innerHTML=rows.map(x=>`<article class="item">
- ${x.image_url?`<img class="thumb" src="${escapeHtml(x.image_url)}" alt="">`:'<div class="thumb"></div>'}
+ <div>${x.image_url?`<img class="thumb" src="${escapeHtml(x.image_url)}" alt="">`:'<div class="thumb"></div>'}<p class="muted">${(x.extraImages||[]).length+(x.image_url?1:0)} фото</p></div>
  <div><h3>${escapeHtml(x.name)}</h3><p class="muted">${typeName(x.item_type)} · ${x.is_published?"Опубликовано":"Скрыто"} · ${x.availability==="available"?"Доступно":"Нет в наличии"}</p>
  <p><b>${x.price==null?"Цена по запросу":(x.price_type==="from"?"от ":"")+escapeHtml(money(x.price))}</b> ${escapeHtml(x.unit||"")}</p><p>${escapeHtml(x.description||"")}</p></div>
  <div class="actions"><button class="secondary" data-edit="${x.id}">Изменить</button><button class="danger" data-delete="${x.id}">Удалить</button></div></article>`).join("");
@@ -172,11 +180,19 @@ function renderCatalog(){
 }
 function openEditor(item=null){
  $("editor").classList.remove("hidden");$("editorTitle").textContent=item?"Редактировать позицию":"Новая позиция";
+ $("existingItemImages").innerHTML="";
+ (item?.extraImages||[]).forEach(photo=>{
+  const figure=document.createElement("figure");figure.className="catalog-photo";
+  const image=document.createElement("img");image.src=photo.image_url;image.alt=photo.alt_text||item.name;
+  const remove=document.createElement("button");remove.type="button";remove.className="danger";remove.textContent="Удалить фото";
+  remove.addEventListener("click",()=>deleteCatalogImage(photo.id,item.id));
+  figure.append(image,remove);$("existingItemImages").appendChild(figure);
+ });
+ $("itemImagePreview").innerHTML="";
  $("itemId").value=item?.id||"";$("itemType").value=item?.item_type||"plant";$("itemName").value=item?.name||"";
  $("itemDescription").value=item?.description||"";$("itemPrice").value=item?.price??"";$("priceType").value=item?.price_type||"fixed";
  $("itemUnit").value=item?.unit||"";$("availability").value=item?.availability||"available";$("isPublished").checked=item?!!item.is_published:true;
  $("currentImage").value=item?.image_url||"";$("itemImage").value="";
- if(item?.image_url){$("imagePreview").src=item.image_url;$("imagePreview").classList.remove("hidden")}else{$("imagePreview").removeAttribute("src");$("imagePreview").classList.add("hidden")}
  msg($("formMsg"),"");$("editor").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function editItem(id){const item=catalogItems.find(x=>x.id===id);if(item)openEditor(item)}
@@ -187,20 +203,45 @@ async function uploadImage(file){
  if(error)throw error;
  const {data}=db.storage.from("catalog-images").getPublicUrl(path);return data.publicUrl;
 }
+async function nextCatalogImageOrder(itemId){
+ const {data,error}=await db.from("item_images").select("sort_order").eq("item_id",itemId).order("sort_order",{ascending:false}).limit(1).maybeSingle();
+ if(error)throw error;
+ return (Number(data?.sort_order)||0)+1;
+}
+async function deleteCatalogImage(imageId,itemId){
+ if(!confirm("Удалить эту фотографию?"))return;
+ const {error}=await db.from("item_images").delete().eq("id",imageId);
+ if(error){msg($("formMsg"),"Не удалось удалить фото: "+error.message);return}
+ msg($("formMsg"),"Фотография удалена.","success");
+ await loadCatalog();const item=catalogItems.find(x=>x.id===itemId);if(item)openEditor(item);
+}
 async function saveCatalogItem(event){
  event.preventDefault();const button=$("saveItem");button.disabled=true;msg($("formMsg"),"Сохраняем…","muted");
  try{
   let imageUrl=$("currentImage").value;
-  const file=$("itemImage").files[0];if(file)imageUrl=await uploadImage(file);
+  const files=Array.from($("itemImage").files||[]);
   const priceValue=$("itemPrice").value;
   const payload={item_type:$("itemType").value,name:$("itemName").value.trim(),description:$("itemDescription").value.trim()||null,
    price:priceValue===""?null:Number(priceValue),price_type:$("priceType").value,unit:$("itemUnit").value.trim()||null,
    availability:$("availability").value,image_url:imageUrl||null,is_published:$("isPublished").checked,updated_at:new Date().toISOString()};
   if(!payload.name)throw new Error("Укажите название позиции.");
   const id=$("itemId").value;let result;
+  let itemId=id;
   if(id)result=await db.from("catalog_items").update(payload).eq("id",id);
-  else {payload.sort_order=catalogItems.length?Math.max(...catalogItems.map(x=>Number(x.sort_order)||0))+1:0;result=await db.from("catalog_items").insert(payload)}
+  else {
+   payload.sort_order=catalogItems.length?Math.max(...catalogItems.map(x=>Number(x.sort_order)||0))+1:0;
+   result=await db.from("catalog_items").insert(payload).select("id").single();
+   if(!result.error)itemId=result.data.id;
+  }
   if(result.error)throw result.error;
+  let nextOrder=await nextCatalogImageOrder(itemId);
+  for(const file of files){
+   if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Можно загружать только JPG, PNG или WEBP.");
+   const url=await uploadImage(file);
+   const {error:imageError}=await db.from("item_images").insert({item_id:itemId,image_url:url,alt_text:payload.name,sort_order:nextOrder++});
+   if(imageError)throw imageError;
+   if(!imageUrl){imageUrl=url;await db.from("catalog_items").update({image_url:imageUrl}).eq("id",itemId);}
+  }
   msg($("formMsg"),"Сохранено.","success");$("editor").classList.add("hidden");await loadCatalog();
  }catch(e){msg($("formMsg"),"Не удалось сохранить: "+e.message)}
  finally{button.disabled=false}
@@ -208,6 +249,8 @@ async function saveCatalogItem(event){
 async function deleteItem(id){
  const item=catalogItems.find(x=>x.id===id);if(!item)return;
  if(!confirm(`Удалить позицию «${item.name}»? Это действие нельзя отменить.`))return;
+ const {error:photoError}=await db.from("item_images").delete().eq("item_id",id);
+ if(photoError){msg($("catalogMsg"),"Не удалось удалить фотографии позиции: "+photoError.message);return}
  const {error}=await db.from("catalog_items").delete().eq("id",id);
  if(error){msg($("catalogMsg"),"Не удалось удалить: "+error.message);return}
  msg($("catalogMsg"),"Позиция удалена.","success");await loadCatalog();
@@ -334,7 +377,12 @@ $("catalogSearch").addEventListener("input",renderCatalog);$("typeFilter").addEv
 $("newProject").addEventListener("click",()=>openProjectEditor());$("cancelProject").addEventListener("click",()=>$("projectEditor").classList.add("hidden"));
 $("projectForm").addEventListener("submit",saveProject);$("portfolioRefresh").addEventListener("click",loadPortfolio);$("portfolioSearch").addEventListener("input",renderPortfolio);
 $("projectCover").addEventListener("change",()=>{const f=$("projectCover").files[0];if(f){$("projectCoverPreview").src=URL.createObjectURL(f);$("projectCoverPreview").classList.remove("hidden")}});
-$("itemImage").addEventListener("change",()=>{const f=$("itemImage").files[0];if(f){$("imagePreview").src=URL.createObjectURL(f);$("imagePreview").classList.remove("hidden")}});
+$("itemImage").addEventListener("change",()=>{
+ const box=$("itemImagePreview");box.innerHTML="";
+ Array.from($("itemImage").files||[]).forEach(file=>{
+  const figure=document.createElement("figure");const image=document.createElement("img");image.src=URL.createObjectURL(file);image.alt=file.name;figure.appendChild(image);box.appendChild(figure);
+ });
+});
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
  document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
  $("ordersTab").classList.toggle("hidden",b.dataset.tab!=="ordersTab");$("catalogTab").classList.toggle("hidden",b.dataset.tab!=="catalogTab");$("portfolioTab").classList.toggle("hidden",b.dataset.tab!=="portfolioTab");if(b.dataset.tab==="portfolioTab")loadPortfolio();
