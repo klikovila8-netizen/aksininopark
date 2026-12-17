@@ -108,6 +108,26 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #88a7
 .portfolio-no-image{height:190px;margin:12px 12px 0;border-radius:12px;background:linear-gradient(135deg,#dce8d7,#9fb79b)}
 .portfolio-empty{grid-column:1/-1;background:#fff;border:1px dashed #cbd8c5;border-radius:18px;padding:28px;text-align:center;color:var(--muted)}
 @media(max-width:600px){.portfolio-gallery .portfolio-image{height:112px}.portfolio-gallery .portfolio-image:first-child{height:210px}}
+
+/* Галерея фотографий каталога */
+.item-photo-gallery{display:flex;gap:7px;overflow-x:auto;padding:8px 14px 0;scrollbar-width:thin}
+.item-photo-gallery button{flex:0 0 64px;width:64px;height:54px;padding:0;border:2px solid transparent;border-radius:9px;overflow:hidden;background:#e8eee1}
+.item-photo-gallery button img{width:100%;height:100%;object-fit:cover;display:block}
+.item-photo-gallery button:hover{border-color:var(--green2)}
+.photo-click{cursor:zoom-in}
+.product-detail-modal{width:min(760px,100%)}
+.detail-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:9px;margin:15px 0}
+.detail-gallery button{padding:0;border:0;background:#e8eee1;border-radius:12px;overflow:hidden;height:110px}
+.detail-gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-main{width:100%;max-height:380px;object-fit:contain;background:#eef2e9;border-radius:14px;cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:100;background:#071109f2;display:none;align-items:center;justify-content:center;padding:55px 20px}
+.lightbox.show{display:flex}
+.lightbox img{max-width:min(94vw,1400px);max-height:86vh;object-fit:contain}
+.lightbox-close,.lightbox-nav{position:absolute;border:0;border-radius:50%;background:#ffffff20;color:white;width:44px;height:44px;font-size:27px}
+.lightbox-close{top:18px;right:18px}.lightbox-nav.prev{left:18px}.lightbox-nav.next{right:18px}
+.lightbox-count{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#fff;font-size:14px}
+@media(max-width:600px){.item-photo-gallery button{flex-basis:58px;width:58px;height:50px}.detail-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.detail-gallery button{height:90px}.lightbox-nav.prev{left:8px}.lightbox-nav.next{right:8px}}
+
 </style>
 </head>
 <body>
@@ -155,6 +175,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #88a7
 <div class="overlay" id="orderModal" onclick="backdropClose(event,'orderModal')"><div class="modal"><div class="modalhead"><h2>Оформить заказ</h2><button class="close" onclick="closeModal('orderModal')">×</button></div><p class="muted">Оставьте контакты — мы свяжемся с вами для подтверждения заказа.</p><form id="orderForm"><label class="field"><span>ФИО:</span><input name="name" required placeholder="Иванов Иван Иванович"></label><label class="field"><span>Ваш номер телефона:</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label><label class="field"><span>Адрес электронной почты:</span><input name="email" type="email" inputmode="email" autocomplete="email" required placeholder="example@mail.ru"></label><label class="field"><span>Комментарий к заказу (необязательно)</span><input name="comment" placeholder="Удобное время для звонка"></label><button class="pill wide" type="submit">Отправить заявку</button></form><div class="notice">После отправки заявка поступит в базу заказов питомника. Мы свяжемся с вами для подтверждения.</div></div></div>
 <div class="overlay" id="loginModal" onclick="backdropClose(event,'loginModal')"><div class="modal"><div class="modalhead"><h2>Личный кабинет</h2><button class="close" onclick="closeModal('loginModal')">×</button></div><div id="loginContent"><p class="muted">Создайте профиль: укажите ФИО, телефон и электронную почту. В кабинете будет отображаться история ваших заказов.</p><form id="loginForm"><label class="field"><span>ФИО</span><input name="user" required placeholder="Иванов Иван Иванович"></label><label class="field"><span>Номер телефона</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label><label class="field"><span>Электронная почта</span><input name="mail" type="email" required placeholder="example@mail.ru"></label><button class="pill wide">Создать личный кабинет</button></form></div></div></div>
 <div class="overlay" id="messageModal" onclick="backdropClose(event,'messageModal')"><div class="modal"><div class="modalhead"><h2>Заявка отправлена</h2><button class="close" onclick="closeModal('messageModal')">×</button></div><div class="notice" id="messageText">Спасибо! Мы свяжемся с вами.</div><button class="pill wide" onclick="closeModal('messageModal')">Хорошо</button></div></div>
+<div class="overlay" id="itemDetailModal" onclick="backdropClose(event,'itemDetailModal')"><div class="modal product-detail-modal"><div class="modalhead"><h2 id="detailTitle">Подробнее</h2><button class="close" type="button" onclick="closeModal('itemDetailModal')">×</button></div><div id="detailContent"></div></div></div>
+<div class="lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии"><button class="lightbox-close" type="button" onclick="closeLightbox()" aria-label="Закрыть">×</button><button class="lightbox-nav prev" type="button" onclick="moveLightbox(-1)" aria-label="Предыдущее фото">‹</button><img id="lightboxImage" alt=""><button class="lightbox-nav next" type="button" onclick="moveLightbox(1)" aria-label="Следующее фото">›</button><div class="lightbox-count" id="lightboxCount"></div></div>
 <script>
 function readFallbackCatalog(gridId){
  const grid=document.getElementById(gridId);
@@ -179,61 +201,38 @@ if(menuToggle&&mainNav){
  mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mainNav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Открыть меню');menuToggle.textContent='☰';}));
  document.addEventListener('click',event=>{if(!mainNav.contains(event.target)&&!menuToggle.contains(event.target)){mainNav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Открыть меню');menuToggle.textContent='☰';}});
 }
-document.addEventListener('keydown',event=>{if(event.key==='Escape'){document.querySelectorAll('.overlay.show').forEach(modal=>modal.classList.remove('show'));if(mainNav&&menuToggle){mainNav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeLightbox();document.querySelectorAll('.overlay.show').forEach(modal=>modal.classList.remove('show'));if(mainNav&&menuToggle){mainNav.classList.remove('is-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}}else if(event.key==='ArrowRight'&&document.getElementById('photoLightbox').classList.contains('show'))moveLightbox(1);else if(event.key==='ArrowLeft'&&document.getElementById('photoLightbox').classList.contains('show'))moveLightbox(-1);});
 
 function renderCards(){document.getElementById('serviceGrid').innerHTML=services.map((x,i)=>card(x,'service',i)).join('');document.getElementById('plantGrid').innerHTML=plants.map((x,i)=>card(x,'plant',i)).join('');}
  async function loadCatalog(){
   try{
-    const response=await fetch(
-      `${SUPABASE_REST_URL}/catalog_items?select=item_type,name,description,price,unit,image_url&is_published=eq.true&order=sort_order.asc`,
-      {
-        headers:{
-          apikey:SUPABASE_PUBLISHABLE_KEY,
-          Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-          'Accept-Profile':'public'
-        }
-      }
-    );
-
-    if(!response.ok) throw new Error(await response.text());
-
+    const headers={apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`,'Accept-Profile':'public'};
+    const response=await fetch(`${SUPABASE_REST_URL}/catalog_items?select=id,item_type,name,description,price,unit,image_url&is_published=eq.true&order=sort_order.asc`,{headers});
+    if(!response.ok)throw new Error(await response.text());
     const items=await response.json();
-    if(!Array.isArray(items)) throw new Error('Supabase вернул данные каталога в неожиданном формате.');
-    if(items.length===0){
-      console.warn('Supabase вернул пустой каталог. Используются карточки из HTML.');
-      return;
+    if(!Array.isArray(items))throw new Error('Supabase вернул данные каталога в неожиданном формате.');
+    if(items.length===0){console.warn('Supabase вернул пустой каталог. Используются карточки из HTML.');return;}
+    const ids=items.map(x=>x.id).filter(Boolean);const imagesByItem={};
+    if(ids.length){
+      const filter=ids.map(id=>encodeURIComponent(id)).join(',');
+      const imageResponse=await fetch(`${SUPABASE_REST_URL}/item_images?select=item_id,image_url,alt_text,sort_order&item_id=in.(${filter})&order=sort_order.asc`,{headers});
+      if(!imageResponse.ok)throw new Error('Не удалось загрузить фотографии товаров: '+await imageResponse.text());
+      const imageRows=await imageResponse.json();
+      (Array.isArray(imageRows)?imageRows:[]).forEach(photo=>(imagesByItem[photo.item_id]??=[]).push(photo));
     }
-
-    const loadedServices=items
-      .filter(x=>x.item_type==='service')
-      .map(x=>({
-        name:x.name,
-        desc:x.description||'',
-        price:Number(x.price||0),
-        unit:x.unit||'',
-        img:x.image_url||''
-      }));
-
-    const loadedPlants=items
-      .filter(x=>x.item_type==='plant')
-      .map(x=>({
-        name:x.name,
-        desc:x.description||'',
-        price:Number(x.price||0),
-        unit:x.unit||'',
-        img:x.image_url||''
-      }));
-
-    if(loadedServices.length) services=loadedServices;
-    if(loadedPlants.length) plants=loadedPlants;
+    const normalized=items.map(x=>{
+      const images=[];
+      if(x.image_url)images.push({image_url:x.image_url,alt_text:x.name});
+      (imagesByItem[x.id]||[]).forEach(photo=>{if(photo.image_url&&!images.some(im=>im.image_url===photo.image_url))images.push(photo)});
+      return {...x,images,img:images[0]?.image_url||'',desc:x.description||'',price:Number(x.price||0),unit:x.unit||''};
+    });
+    const loadedServices=normalized.filter(x=>x.item_type==='service');
+    const loadedPlants=normalized.filter(x=>x.item_type==='plant');
+    if(loadedServices.length)services=loadedServices;
+    if(loadedPlants.length)plants=loadedPlants;
     renderCards();
-  }catch(error){
-    console.error('Ошибка загрузки каталога:',error);
-    // При сбое Supabase сохраняются встроенные карточки и возможность добавить их в корзину.
-  }
+  }catch(error){console.error('Ошибка загрузки каталога:',error);}
 }
- 
-
 async function loadPortfolio(){
  const grid=document.getElementById('portfolioGrid');
  if(!grid)return;
@@ -288,7 +287,41 @@ async function loadPortfolio(){
   grid.innerHTML='<div class="portfolio-empty">Не удалось загрузить проекты. Попробуйте обновить страницу позже.</div>';
  }
 }
-function card(x,type,i){return `<article class="card"><div class="photo"><img src="${x.img}" alt="${x.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback')"></div><div class="cardbody"><h3>${x.name}</h3><p>${x.desc}</p><div class="cardfoot"><div><small class="muted">${type==='service'?'Стоимость':'Цена'}</small><div class="price">${rub(x.price)}</div><small class="muted">${x.unit|| (type==='plant'?'за шт.':'')}</small></div><button type="button" class="mini add-cart-btn" data-type="${type}" data-index="${i}">＋ В корзину</button></div></div></article>`}
+function card(x,type,i){
+ const images=(x.images&&x.images.length?x.images:(x.img?[{image_url:x.img,alt_text:x.name}]:[]));
+ const main=images[0]?.image_url||'';
+ const thumbs=images.length>1?`<div class="item-photo-gallery">${images.map((im,n)=>`<button type="button" data-open-photo="${n}" data-photo-type="${type}" data-photo-index="${i}" aria-label="Открыть фото ${n+1}"><img src="${safeText(im.image_url)}" alt="${safeText(im.alt_text||x.name)}" loading="lazy"></button>`).join('')}</div>`:'';
+ return `<article class="card"><div class="photo ${main?'':'photo-fallback'}">${main?`<img class="photo-click" data-card-photo="${type}" data-index="${i}" src="${safeText(main)}" alt="${safeText(x.name)}" loading="lazy">`:''}</div>${thumbs}<div class="cardbody"><h3>${safeText(x.name)}</h3><p>${safeText(x.desc)}</p><button type="button" class="textbtn" data-detail="${type}" data-index="${i}">Подробнее о позиции →</button><div class="cardfoot"><div><small class="muted">${type==='service'?'Стоимость':'Цена'}</small><div class="price">${rub(x.price)}</div><small class="muted">${safeText(x.unit|| (type==='plant'?'за шт.':''))}</small></div><button type="button" class="mini add-cart-btn" data-type="${type}" data-index="${i}">＋ В корзину</button></div></div></article>`;
+}
+let lightboxImages=[],lightboxIndex=0;
+function openLightbox(images,index=0){
+ lightboxImages=(images||[]).filter(x=>x&&x.image_url);if(!lightboxImages.length)return;
+ lightboxIndex=Math.max(0,Math.min(index,lightboxImages.length-1));updateLightbox();
+ document.getElementById('photoLightbox').classList.add('show');document.body.style.overflow='hidden';
+}
+function updateLightbox(){
+ const photo=lightboxImages[lightboxIndex];document.getElementById('lightboxImage').src=photo.image_url;document.getElementById('lightboxImage').alt=photo.alt_text||'Фотография товара';
+ document.getElementById('lightboxCount').textContent=`${lightboxIndex+1} / ${lightboxImages.length}`;
+ document.querySelectorAll('.lightbox-nav').forEach(button=>button.style.display=lightboxImages.length>1?'':'none');
+}
+function moveLightbox(delta){if(!lightboxImages.length)return;lightboxIndex=(lightboxIndex+delta+lightboxImages.length)%lightboxImages.length;updateLightbox();}
+function closeLightbox(){const box=document.getElementById('photoLightbox');if(box)box.classList.remove('show');document.body.style.overflow='';}
+let activeDetailItem=null;
+function openItemDetails(type,index){
+ const item=(type==='plant'?plants:services)[index];if(!item)return;activeDetailItem=item;
+ const images=item.images&&item.images.length?item.images:(item.img?[{image_url:item.img,alt_text:item.name}]:[]);
+ document.getElementById('detailTitle').textContent=item.name;
+ const gallery=images.length?`<img class="detail-main" data-detail-main src="${safeText(images[0].image_url)}" alt="${safeText(item.name)}"><div class="detail-gallery">${images.map((im,n)=>`<button type="button" data-detail-photo="${n}"><img src="${safeText(im.image_url)}" alt="${safeText(im.alt_text||item.name)}"></button>`).join('')}</div>`:'<p class="muted">Фотографии пока не добавлены.</p>';
+ document.getElementById('detailContent').innerHTML=`${gallery}<p>${safeText(item.desc||'Описание пока не добавлено.')}</p><p><b>${rub(item.price)} ${safeText(item.unit||'')}</b></p><button type="button" class="pill wide" onclick="addToCart('${type}',${index});closeModal('itemDetailModal')">＋ В корзину</button>`;
+ document.getElementById('itemDetailModal').classList.add('show');
+}
+document.addEventListener('click',event=>{
+ const cardImage=event.target.closest('[data-card-photo]');if(cardImage){const type=cardImage.dataset.cardPhoto;const item=(type==='plant'?plants:services)[Number(cardImage.dataset.index)];openLightbox(item?.images||[{image_url:cardImage.src}],0);return;}
+ const detail=event.target.closest('[data-detail]');if(detail){openItemDetails(detail.dataset.detail,Number(detail.dataset.index));return;}
+ const thumb=event.target.closest('[data-photo-type]');if(thumb){const source=thumb.dataset.photoType==='plant'?plants:services;const item=source[Number(thumb.dataset.photoIndex)];openLightbox(item?.images||[],Number(thumb.dataset.openPhoto));return;}
+ const detailThumb=event.target.closest('[data-detail-photo]');if(detailThumb){const images=activeDetailItem?.images||[];const n=Number(detailThumb.dataset.detailPhoto);const main=document.querySelector('[data-detail-main]');if(main&&images[n])main.src=images[n].image_url;return;}
+ const main=event.target.closest('[data-detail-main]');if(main){const images=activeDetailItem?.images||[{image_url:main.src}];const selected=images.findIndex(x=>x.image_url===main.src);openLightbox(images,Math.max(0,selected));}
+});
 function cartQuantity(){return cart.reduce((sum,item)=>sum+Math.max(0,Number(item.qty)||0),0);}
 function saveCart(){
  localStorage.setItem('ak_cart',JSON.stringify(cart));
