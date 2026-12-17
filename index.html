@@ -133,8 +133,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #88a7
 <div class="overlay" id="loginModal" onclick="backdropClose(event,'loginModal')"><div class="modal"><div class="modalhead"><h2>Личный кабинет</h2><button class="close" onclick="closeModal('loginModal')">×</button></div><div id="loginContent"><p class="muted">Создайте профиль: укажите ФИО, телефон и электронную почту. В кабинете будет отображаться история ваших заказов.</p><form id="loginForm"><label class="field"><span>ФИО</span><input name="user" required placeholder="Иванов Иван Иванович"></label><label class="field"><span>Номер телефона</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__"></label><label class="field"><span>Электронная почта</span><input name="mail" type="email" required placeholder="example@mail.ru"></label><button class="pill wide">Создать личный кабинет</button></form></div></div></div>
 <div class="overlay" id="messageModal" onclick="backdropClose(event,'messageModal')"><div class="modal"><div class="modalhead"><h2>Заявка отправлена</h2><button class="close" onclick="closeModal('messageModal')">×</button></div><div class="notice" id="messageText">Спасибо! Мы свяжемся с вами.</div><button class="pill wide" onclick="closeModal('messageModal')">Хорошо</button></div></div>
 <script>
-let services=[];
-let plants=[];
+function readFallbackCatalog(gridId){
+ const grid=document.getElementById(gridId);
+ if(!grid)return [];
+ return Array.from(grid.querySelectorAll('.card')).map(card=>{
+  const priceText=card.querySelector('.price')?.textContent||'0';
+  const price=Number(priceText.replace(/[^0-9,.-]/g,'').replace(/\s/g,'').replace(',','.'))||0;
+  const unit=card.querySelector('.cardfoot .muted:last-child')?.textContent.trim()||'';
+  return {name:card.querySelector('h3')?.textContent.trim()||'',desc:card.querySelector('.cardbody>p')?.textContent.trim()||'',price,unit,img:''};
+ }).filter(item=>item.name);
+}
+let services=readFallbackCatalog('serviceGrid');
+let plants=readFallbackCatalog('plantGrid');
 function readStoredArray(key){try{const value=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(value)?value:[]}catch(error){return []}}
 function readStoredObject(key){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value&&typeof value==='object'&&!Array.isArray(value)?value:null}catch(error){return null}}
 let cart=readStoredArray('ak_cart').filter(item=>item&&typeof item==='object'&&typeof item.id==='string'&&Number.isFinite(Number(item.price))&&Number(item.qty)>0).map(item=>({...item,price:Number(item.price),qty:Math.floor(Number(item.qty))}));
@@ -152,7 +162,7 @@ function renderCards(){document.getElementById('serviceGrid').innerHTML=services
  async function loadCatalog(){
   try{
     const response=await fetch(
-      `${SUPABASE_REST_URL}/catalog_items?select=item_type,name,description,price,unit,image_url&is_published=eq.true&availability=eq.available&order=sort_order.asc`,
+      `${SUPABASE_REST_URL}/catalog_items?select=item_type,name,description,price,unit,image_url&is_published=eq.true&order=sort_order.asc`,
       {
         headers:{
           apikey:SUPABASE_PUBLISHABLE_KEY,
@@ -164,8 +174,13 @@ function renderCards(){document.getElementById('serviceGrid').innerHTML=services
     if(!response.ok) throw new Error(await response.text());
 
     const items=await response.json();
+    if(!Array.isArray(items)) throw new Error('Supabase вернул данные каталога в неожиданном формате.');
+    if(items.length===0){
+      console.warn('Supabase вернул пустой каталог. Используются карточки из HTML.');
+      return;
+    }
 
-    services=items
+    const loadedServices=items
       .filter(x=>x.item_type==='service')
       .map(x=>({
         name:x.name,
@@ -175,7 +190,7 @@ function renderCards(){document.getElementById('serviceGrid').innerHTML=services
         img:x.image_url||''
       }));
 
-    plants=items
+    const loadedPlants=items
       .filter(x=>x.item_type==='plant')
       .map(x=>({
         name:x.name,
@@ -185,10 +200,12 @@ function renderCards(){document.getElementById('serviceGrid').innerHTML=services
         img:x.image_url||''
       }));
 
+    if(loadedServices.length) services=loadedServices;
+    if(loadedPlants.length) plants=loadedPlants;
     renderCards();
   }catch(error){
     console.error('Ошибка загрузки каталога:',error);
-    alert('Ошибка загрузки каталога: '+error.message);
+    // При сбое Supabase сохраняются встроенные карточки и возможность добавить их в корзину.
   }
 }
  
@@ -210,7 +227,7 @@ document.addEventListener('click',function(e){
 function addToCart(type,i){
  const source=type==='plant'?plants:services;
  const item=source[i];
-if(!item){toast('Ошибка: тип='+type+', индекс='+i+', позиций='+source.length);return;}
+if(!item){toast('Не удалось добавить позицию. Обновите страницу.');return;}
  const id=type+'-'+i;
  const found=cart.find(a=>a.id===id);
  if(found) found.qty=(Number(found.qty)||0)+1;
