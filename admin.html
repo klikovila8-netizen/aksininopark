@@ -252,9 +252,6 @@ function openProjectEditor(project=null){
  msg($("projectFormMsg"),"");$("projectEditor").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function editProject(id){const project=portfolioProjects.find(x=>x.id===id);if(project)openProjectEditor(project)}
-
-// Следующий sort_order для фотографий проекта: только небольшие целые числа,
-// потому что в Supabase столбец sort_order имеет тип integer.
 async function nextPortfolioImageOrder(projectId){
  const {data,error}=await db.from("portfolio_images")
   .select("sort_order")
@@ -265,7 +262,6 @@ async function nextPortfolioImageOrder(projectId){
  if(error)throw error;
  return (Number(data?.sort_order)||0)+1;
 }
-
 async function saveProject(event){
  event.preventDefault();const button=$("saveProject");button.disabled=true;msg($("projectFormMsg"),"Сохраняем проект…","muted");
  try{
@@ -275,8 +271,7 @@ async function saveProject(event){
   const id=$("projectId").value;let result;
   if(id)result=await db.from("portfolio_projects").update(payload).eq("id",id);
   else{payload.sort_order=portfolioProjects.length?Math.max(...portfolioProjects.map(x=>Number(x.sort_order)||0))+1:0;result=await db.from("portfolio_projects").insert(payload).select("id").single();}
-  if(result.error)throw result.error;
-  const projectId=id||result.data.id;
+  if(result.error)throw result.error;const projectId=id||result.data.id;
   const files=Array.from($("projectPhotos").files||[]);
   let nextOrder=await nextPortfolioImageOrder(projectId);
   for(const file of files){
@@ -295,7 +290,8 @@ async function saveProject(event){
 async function addProjectImages(projectId,fileList,input){
  const files=Array.from(fileList||[]);
  if(!files.length)return;
- input.disabled=true;msg($("portfolioMsg"),"Загружаем фотографии…","muted");
+ input.disabled=true;
+ msg($("portfolioMsg"),"Загружаем фотографии…","muted");
  try{
   const project=portfolioProjects.find(x=>x.id===projectId);
   let nextOrder=await nextPortfolioImageOrder(projectId);
