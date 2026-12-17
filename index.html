@@ -97,6 +97,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #88a7
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* Портфолио */
+.portfolio-card .photo{height:230px}
+.portfolio-card .photo img{object-fit:cover}
+.portfolio-empty{grid-column:1/-1;background:#fff;border:1px dashed #cbd8c5;border-radius:18px;padding:28px;text-align:center;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -104,7 +109,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #88a7
 <a class="brand" href="#home" aria-label="Аксиньино парк">
 <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M8 77 30 39l12 20 15-35 22 53" stroke="#426b3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 81h68M29 91h51" stroke="#244b2c" stroke-width="5" stroke-linecap="round"/><path d="M57 25 48 42h18L57 25ZM30 39 21 55h18L30 39ZM79 55l-8 15h16l-8-15Z" fill="#78966b"/></svg>
 <span><strong>Аксиньино парк</strong><small>Питомник растений</small></span></a>
-<nav class="links" id="mainNav" aria-label="Основная навигация"><a class="active" href="#home">Главная</a><a href="#services">Услуги</a><a href="#plants">Растения</a><a href="#reviews">Отзывы</a></nav>
+<nav class="links" id="mainNav" aria-label="Основная навигация"><a class="active" href="#home">Главная</a><a href="#services">Услуги</a><a href="#plants">Растения</a><a href="#portfolio">Наши работы</a><a href="#reviews">Отзывы</a></nav>
 <div class="actions"><div class="phone">☎ <a href="tel:+79652300406">+7 (965) 230-04-06</a><br>☎ <a href="tel:+79031682363">+7 (903) 168-23-63</a><br>☎ <a href="tel:+79161735029">+7 (916) 173-50-29</a></div><button class="iconbtn" onclick="openModal('loginModal')" title="Личный кабинет">♙</button><button class="iconbtn" onclick="openCart()" title="Корзина">🛒<span class="count" id="cartCount">0</span></button><button type="button" class="iconbtn hamb" id="menuToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">☰</button></div>
 </div></header>
 <main>
@@ -121,6 +126,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #88a7
 <article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Уход за садом</h3><p>Уборка сада, внесение удобрений, обработка от вредителей, стрижка деревьев и кустарников, покос газона.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">15 000 ₽</div><small class="muted">за 1 день</small></div><button class="mini" onclick="addToCart('service',9)">＋ В корзину</button></div></div></article>
 <article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1558904541-eba0a7b3b9f8?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Работы по благоустройству</h3><p>Планировка территорий, дренаж, посадка деревьев и кустарников, монтаж полива, мощение дорожек и площадок, клумбы и газоны. Единицу измерения и цену следует подтвердить перед заказом.</p><div class="cardfoot"><div><small class="muted">Стоимость</small><div class="price">200 ₽</div><small class="muted">единица измерения уточняется</small></div><button class="mini" onclick="addToCart('service',10)">＋ В корзину</button></div></div></article></div></div></section>
 <section class="section" id="plants"><div class="wrap"><div class="section-head"><div><div class="kicker">Зелёная коллекция</div><h2>Растения в наличии</h2><p class="sub">Каталог растений питомника. Наличие и стоимость конкретных позиций уточняйте перед оформлением заказа.</p></div></div><div class="grid" id="plantGrid"><article class="card"><div class="photo" style="background-image:url('https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=900&q=80')"></div><div class="cardbody"><h3>Растения и рассада цветов из питомника</h3><p>Саженцы напрямую из питомника, без посредников. Возможна доставка. Наличие и розничные цены отдельных видов нужно уточнять у питомника.</p><div class="cardfoot"><div><small class="muted">Цена</small><div class="price">5 000 ₽</div><small class="muted">цена требует подтверждения</small></div><button class="mini" onclick="addToCart('plant',0)">＋ В корзину</button></div></div></article></div></div></section>
+
+<section class="section" id="portfolio">
+ <div class="wrap">
+  <div class="section-head">
+   <div><div class="kicker">Наши проекты</div><h2>Примеры наших работ</h2>
+   <p class="sub">Реализованные проекты по озеленению и благоустройству.</p></div>
+  </div>
+  <div class="grid" id="portfolioGrid">
+   <div class="portfolio-empty">Загружаем проекты…</div>
+  </div>
+ </div>
+</section>
 <section class="featureband"><div class="wrap features"><div class="feature"><b>❧</b><span>Забота о растениях<br>и вашем саде</span></div><div class="feature"><b>♧</b><span>Качественный<br>посадочный материал</span></div><div class="feature"><b>✳</b><span>Профессиональный<br>подход</span></div><div class="feature"><b>⌖</b><span>Удобное расположение<br>в Аксиньино</span></div></div></section>
 <section class="section"><div class="wrap aboutgrid"><div class="aboutimg" role="img" aria-label="Зелёные растения в питомнике"></div><div class="aboutcopy"><div class="kicker">О питомнике</div><h2>Растим красоту вместе</h2><p>«Аксиньино парк» — питомник для тех, кто хочет видеть вокруг больше зелени. Здесь можно подобрать декоративные деревья и кустарники, получить помощь с посадкой и уходом, а также заказать работы по благоустройству участка.</p><p>Мы помогаем выбрать растения с учётом особенностей участка и делимся рекомендациями по уходу.</p><a class="pill" href="#contacts">Задать вопрос</a></div></div></section>
 <section class="section reviews" id="reviews"><div class="wrap"><div class="kicker">Мнение клиентов</div><h2>Отзывы о нас</h2><p class="sub">Посмотрите впечатления и оценки посетителей на Яндекс Картах.</p><a class="reviewlink" href="https://yandex.ru/maps/org/aksinyino_park/85400515358?si=9nq1kvxt661daw7jgvpycdg5y4" target="_blank" rel="noopener">★ Читать отзывы на Яндексе ↗</a></div></section>
@@ -209,6 +226,49 @@ function renderCards(){document.getElementById('serviceGrid').innerHTML=services
   }
 }
  
+
+async function loadPortfolio(){
+ const grid=document.getElementById('portfolioGrid');
+ if(!grid)return;
+ try{
+  const response=await fetch(
+   `${SUPABASE_REST_URL}/portfolio_projects?select=id,title,description,cover_image_url,sort_order&is_published=eq.true&order=sort_order.asc`,
+   {headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`}}
+  );
+  if(!response.ok)throw new Error(await response.text());
+  const projects=await response.json();
+  if(!Array.isArray(projects)||projects.length===0){
+   grid.innerHTML='<div class="portfolio-empty">Пока опубликованных проектов нет.</div>';
+   return;
+  }
+  const cards=await Promise.all(projects.map(async project=>{
+   let imageUrl=project.cover_image_url||'';
+   if(!imageUrl){
+    try{
+     const imageResponse=await fetch(
+      `${SUPABASE_REST_URL}/portfolio_images?select=image_url&project_id=eq.${encodeURIComponent(project.id)}&order=sort_order.asc&limit=1`,
+      {headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${SUPABASE_PUBLISHABLE_KEY}`}}
+     );
+     if(imageResponse.ok){
+      const images=await imageResponse.json();
+      imageUrl=images[0]?.image_url||'';
+     }
+    }catch(imageError){console.warn('Не удалось загрузить фото проекта:',imageError);}
+   }
+   const title=safeText(project.title||'Проект');
+   const description=safeText(project.description||'');
+   const photo=imageUrl
+    ? `<div class="photo"><img src="${safeText(imageUrl)}" alt="${title}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback')"></div>`
+    : '<div class="photo photo-fallback"></div>';
+   return `<article class="card portfolio-card">${photo}<div class="cardbody"><h3>${title}</h3><p>${description}</p></div></article>`;
+  }));
+  grid.innerHTML=cards.join('');
+ }catch(error){
+  console.error('Ошибка загрузки портфолио:',error);
+  grid.innerHTML='<div class="portfolio-empty">Не удалось загрузить проекты. Попробуйте обновить страницу позже.</div>';
+ }
+}
+
 function card(x,type,i){return `<article class="card"><div class="photo"><img src="${x.img}" alt="${x.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback')"></div><div class="cardbody"><h3>${x.name}</h3><p>${x.desc}</p><div class="cardfoot"><div><small class="muted">${type==='service'?'Стоимость':'Цена'}</small><div class="price">${rub(x.price)}</div><small class="muted">${x.unit|| (type==='plant'?'за шт.':'')}</small></div><button type="button" class="mini add-cart-btn" data-type="${type}" data-index="${i}">＋ В корзину</button></div></div></article>`}
 function cartQuantity(){return cart.reduce((sum,item)=>sum+Math.max(0,Number(item.qty)||0),0);}
 function saveCart(){
@@ -379,6 +439,6 @@ function renderLoginForm(){
 }
 function logout(){localStorage.removeItem('ak_user');renderLoginForm();}
 function loginSubmit(e){e.preventDefault();const f=new FormData(e.target);localStorage.setItem('ak_user',JSON.stringify({name:f.get('user'),phone:f.get('phone'),email:f.get('mail')}));showProfile();}
-loadCatalog();saveCart();renderCart();if(localStorage.getItem('ak_user'))showProfile();
+loadCatalog();loadPortfolio();saveCart();renderCart();if(localStorage.getItem('ak_user'))showProfile();
 </script>
 </body></html>
