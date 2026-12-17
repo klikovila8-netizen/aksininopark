@@ -6,47 +6,91 @@
 <title>Админ-панель — Аксиньино парк</title>
 <style>
 :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#243128;background:#f4f6f2}
-*{box-sizing:border-box}body{margin:0}button,input{font:inherit}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}
 header{background:#244b35;color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 header h1{font-size:20px;margin:0}header small{opacity:.8}
 main{max-width:1100px;margin:28px auto;padding:0 16px}
-.panel{background:#fff;border:1px solid #e1e7df;border-radius:16px;padding:20px;box-shadow:0 5px 20px #1c33200a}
+.panel{background:#fff;border:1px solid #e1e7df;border-radius:16px;padding:20px;box-shadow:0 5px 20px #1c33200a;margin-bottom:16px}
 .login{max-width:430px;margin:8vh auto}.field{display:block;width:100%;padding:12px 13px;border:1px solid #cbd5ca;border-radius:9px;margin:7px 0 15px;background:#fff}
 button{border:0;border-radius:9px;padding:11px 16px;background:#2e6946;color:#fff;cursor:pointer;font-weight:600}
-button.secondary{background:#e8eee8;color:#284a34}button:disabled{opacity:.55;cursor:wait}
+button.secondary{background:#e8eee8;color:#284a34}button.danger{background:#a83232}button:disabled{opacity:.55;cursor:wait}
 .muted{color:#69766b;font-size:13px}.error{color:#b42318;margin-top:12px}.success{color:#267344;margin-top:12px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.toolbar input{flex:1;min-width:190px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
 .stat{background:#f4f7f2;border-radius:12px;padding:13px}.stat b{display:block;font-size:22px;margin-top:5px}
-.orders{display:grid;gap:12px}.order{border:1px solid #e1e7df;border-radius:12px;padding:15px;display:grid;grid-template-columns:1fr auto;gap:12px}
-.order h3{margin:0 0 6px;font-size:16px}.order p{margin:4px 0;font-size:14px}.order select{padding:9px;border:1px solid #cbd5ca;border-radius:8px;background:white}
+.orders,.catalog-list,.portfolio-list{display:grid;gap:12px}.order,.item{border:1px solid #e1e7df;border-radius:12px;padding:15px;display:grid;grid-template-columns:1fr auto;gap:12px}
+.order h3,.item h3{margin:0 0 6px;font-size:16px}.order p,.item p{margin:4px 0;font-size:14px}.order select,.item select{padding:9px;border:1px solid #cbd5ca;border-radius:8px;background:white}
 .detail{margin-top:10px;padding-top:10px;border-top:1px solid #e6ebe4;font-size:14px;white-space:pre-wrap}
 .hidden{display:none!important}.top-actions{display:flex;gap:8px;align-items:center}
-@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.order{grid-template-columns:1fr}.order select{width:100%}main{margin:16px auto}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button.active{background:#244b35}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .wide{grid-column:1/-1}
+.item{grid-template-columns:100px 1fr auto;align-items:center}.project{border:1px solid #e1e7df;border-radius:12px;padding:15px;display:grid;grid-template-columns:150px 1fr;gap:14px}.project-cover{width:150px;height:120px;object-fit:cover;border-radius:9px;background:#eef2ec}.gallery{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.gallery figure{margin:0;width:105px}.gallery img{width:105px;height:80px;object-fit:cover;border-radius:8px}.gallery button{padding:6px 9px;font-size:12px;margin-top:5px}.project-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.project-tools input{max-width:260px}.project-form{margin-top:14px}.thumb{width:100px;height:85px;object-fit:cover;border-radius:9px;background:#eef2ec}
+.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.checkline{display:flex;gap:9px;align-items:center;margin:8px 0 16px}
+@media(max-width:650px){.project{grid-template-columns:1fr}.project-cover{width:100%;height:180px}.project-tools input{max-width:100%;width:100%}header{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.order,.item{grid-template-columns:1fr}.item .thumb{width:100%;height:160px}.order select{width:100%}main{margin:16px auto}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
 </style>
 </head>
 <body>
-<header><div><h1>Аксиньино парк</h1><small>Панель управления заказами</small></div><div class="top-actions"><span id="who" class="muted" style="color:#e4eee5"></span><button id="logout" class="secondary hidden">Выйти</button></div></header>
+<header><div><h1>Аксиньино парк</h1><small>Панель управления сайтом</small></div><div class="top-actions"><span id="who" class="muted" style="color:#e4eee5"></span><button id="logout" class="secondary hidden">Выйти</button></div></header>
 <main>
 <section id="login" class="panel login">
-<h2>Вход администратора</h2>
-<p class="muted">Войдите под учётной записью, которую вы добавили в Supabase.</p>
+<h2>Вход администратора</h2><p class="muted">Войдите под учётной записью, которую вы добавили в Supabase.</p>
 <label for="email">Электронная почта</label><input id="email" class="field" type="email" autocomplete="username" required>
 <label for="password">Пароль</label><input id="password" class="field" type="password" autocomplete="current-password" required>
 <button id="loginBtn" style="width:100%">Войти</button><div id="loginMsg" role="status"></div>
 </section>
 <section id="dashboard" class="hidden">
-<div class="panel">
+<nav class="tabs"><button class="active" data-tab="ordersTab">Заказы</button><button data-tab="catalogTab">Каталог</button><button data-tab="portfolioTab">Портфолио</button></nav>
+<section id="ordersTab" class="panel">
 <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">Заказы</h2><p class="muted" style="margin:5px 0 0">Данные загружаются напрямую из Supabase.</p></div><button id="refresh" class="secondary">Обновить</button></div>
-<div class="stats">
-<div class="stat"><span class="muted">Всего</span><b id="totalCount">0</b></div>
-<div class="stat"><span class="muted">Новые</span><b id="newCount">0</b></div>
-<div class="stat"><span class="muted">В работе</span><b id="progressCount">0</b></div>
-<div class="stat"><span class="muted">Завершены</span><b id="doneCount">0</b></div>
-</div>
+<div class="stats"><div class="stat"><span class="muted">Всего</span><b id="totalCount">0</b></div><div class="stat"><span class="muted">Новые</span><b id="newCount">0</b></div><div class="stat"><span class="muted">В работе</span><b id="progressCount">0</b></div><div class="stat"><span class="muted">Завершены</span><b id="doneCount">0</b></div></div>
 <div class="toolbar"><input id="search" class="field" placeholder="Поиск по имени или телефону" style="margin:0"><select id="filter" class="field" style="max-width:220px;margin:0"><option value="">Все статусы</option><option value="new">Новые</option><option value="confirmed">Подтверждены</option><option value="in_progress">В работе</option><option value="completed">Завершены</option><option value="cancelled">Отменены</option></select></div>
 <div id="orders" class="orders"><p class="muted">Загрузка заказов…</p></div><div id="dashMsg" role="status"></div>
+</section>
+<section id="catalogTab" class="hidden">
+<div class="panel">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">Управление каталогом</h2><p class="muted">Добавляйте и редактируйте растения и услуги. Изменения сохраняются в Supabase.</p></div><button id="newItem">＋ Добавить позицию</button></div>
+<div class="toolbar"><input id="catalogSearch" class="field" placeholder="Поиск по названию" style="margin:0"><select id="typeFilter" class="field" style="max-width:220px;margin:0"><option value="">Все типы</option><option value="plant">Растения</option><option value="service">Услуги</option><option value="product">Товары</option></select><button id="catalogRefresh" class="secondary">Обновить</button></div>
+<div id="catalogList" class="catalog-list"><p class="muted">Загрузка каталога…</p></div><div id="catalogMsg" role="status"></div>
 </div>
+<div id="editor" class="panel hidden">
+<h2 id="editorTitle">Новая позиция</h2>
+<form id="itemForm">
+<input type="hidden" id="itemId">
+<div class="form-grid">
+<div><label for="itemType">Тип позиции</label><select id="itemType" class="field"><option value="plant">Растение</option><option value="service">Услуга</option><option value="product">Товар</option></select></div>
+<div><label for="itemName">Название *</label><input id="itemName" class="field" required maxlength="200"></div>
+<div class="wide"><label for="itemDescription">Описание</label><textarea id="itemDescription" class="field" rows="3"></textarea></div>
+<div><label for="itemPrice">Цена, ₽</label><input id="itemPrice" class="field" type="number" min="0" step="0.01"></div>
+<div><label for="priceType">Тип цены</label><select id="priceType" class="field"><option value="fixed">Фиксированная</option><option value="from">От указанной суммы</option><option value="quote">По запросу</option></select></div>
+<div><label for="itemUnit">Единица измерения</label><input id="itemUnit" class="field" placeholder="например, за 1 м²"></div>
+<div><label for="availability">Наличие</label><select id="availability" class="field"><option value="available">Доступно</option><option value="unavailable">Нет в наличии</option></select></div>
+<div class="wide"><label for="itemImage">Фотография</label><input id="itemImage" class="field" type="file" accept="image/png,image/jpeg,image/webp"><div class="muted">Форматы: JPG, PNG или WEBP. Новое фото загрузится в хранилище catalog-images.</div><input type="hidden" id="currentImage"><img id="imagePreview" class="thumb hidden" alt="Предпросмотр"></div>
+</div>
+<label class="checkline"><input id="isPublished" type="checkbox" checked> Показывать на сайте</label>
+<div class="actions"><button type="submit" id="saveItem">Сохранить</button><button type="button" class="secondary" id="cancelEdit">Отмена</button></div><div id="formMsg" role="status"></div>
+</form>
+</div>
+</section>
+<section id="portfolioTab" class="hidden">
+ <div class="panel">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">Портфолио работ</h2><p class="muted">Добавляйте проекты, обложки и фотографии выполненных работ.</p></div><button id="newProject">＋ Добавить проект</button></div>
+  <div class="toolbar"><input id="portfolioSearch" class="field" placeholder="Поиск по названию проекта" style="margin:0"><button id="portfolioRefresh" class="secondary">Обновить</button></div>
+  <div id="portfolioList" class="portfolio-list"><p class="muted">Загрузка портфолио…</p></div><div id="portfolioMsg" role="status"></div>
+ </div>
+ <div id="projectEditor" class="panel hidden project-form">
+  <h2 id="projectEditorTitle">Новый проект</h2>
+  <form id="projectForm">
+   <input type="hidden" id="projectId"><input type="hidden" id="projectCurrentCover">
+   <label for="projectTitle">Название проекта *</label><input id="projectTitle" class="field" required maxlength="200">
+   <label for="projectDescription">Описание</label><textarea id="projectDescription" class="field" rows="4"></textarea>
+   <label for="projectCover">Обложка проекта</label><input id="projectCover" class="field" type="file" accept="image/png,image/jpeg,image/webp"><img id="projectCoverPreview" class="project-cover hidden" alt="Предпросмотр обложки">
+   <label class="checkline"><input id="projectPublished" type="checkbox" checked> Показывать на сайте</label>
+   <label for="projectPhotos">Дополнительные фотографии (можно выбрать несколько)</label><input id="projectPhotos" class="field" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+   <p class="muted">Фотографии загрузятся в хранилище portfolio-images.</p>
+   <div class="actions"><button type="submit" id="saveProject">Сохранить проект</button><button type="button" class="secondary" id="cancelProject">Отмена</button></div><div id="projectFormMsg" role="status"></div>
+  </form>
+ </div>
+</section>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -56,7 +100,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_eBwFKSOtwEbsXQJ1ecwxmA_MEDsQtgP
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 const statusNames = {new:"Новый",confirmed:"Подтверждён",in_progress:"В работе",completed:"Завершён",cancelled:"Отменён"};
-let allOrders = [];
+let allOrders = [], catalogItems = [], portfolioProjects = [];
 function msg(el,text,kind="error"){el.className=kind;el.textContent=text}
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(v){return new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB"}).format(Number(v)||0)}
@@ -72,7 +116,7 @@ async function showSession(session){
   const ok=await isAdmin(session.user);
   if(!ok){await db.auth.signOut();msg($("loginMsg"),"У этой учётной записи нет прав администратора.");return}
   $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logout").classList.remove("hidden");$("who").textContent=session.user.email||"Администратор";
-  await loadOrders();
+  await loadOrders(); await loadCatalog(); await loadPortfolio();
  }catch(e){msg($("dashMsg"),"Не удалось проверить права: "+e.message)}
 }
 async function loadOrders(){
@@ -80,11 +124,9 @@ async function loadOrders(){
  const {data,error}=await db.from("orders").select("id,customer_name,phone,email,delivery_address,comment,items,total,status,created_at").order("created_at",{ascending:false});
  if(error){$("orders").innerHTML="";msg($("dashMsg"),"Ошибка загрузки: "+error.message);return}
  allOrders=data||[];
- $("totalCount").textContent=allOrders.length;
- $("newCount").textContent=allOrders.filter(x=>x.status==="new").length;
+ $("totalCount").textContent=allOrders.length;$("newCount").textContent=allOrders.filter(x=>x.status==="new").length;
  $("progressCount").textContent=allOrders.filter(x=>x.status==="in_progress"||x.status==="confirmed").length;
- $("doneCount").textContent=allOrders.filter(x=>x.status==="completed").length;
- renderOrders();
+ $("doneCount").textContent=allOrders.filter(x=>x.status==="completed").length;renderOrders();
 }
 function itemsText(items){
  if(!Array.isArray(items)||!items.length)return "Состав заказа не указан";
@@ -94,47 +136,168 @@ function renderOrders(){
  const q=$("search").value.trim().toLowerCase(), f=$("filter").value;
  const rows=allOrders.filter(o=>(!f||o.status===f)&&(!q||`${o.customer_name} ${o.phone}`.toLowerCase().includes(q)));
  if(!rows.length){$("orders").innerHTML='<p class="muted">Заказов по этому фильтру нет.</p>';return}
- $("orders").innerHTML=rows.map(o=>`<article class="order">
- <div><h3>Заказ · ${escapeHtml(o.customer_name)}</h3><p><b>${escapeHtml(money(o.total))}</b></p>
- <p>Дата заказа: <b>${escapeHtml(orderDate(o.created_at))}</b></p>
- <p>Время заказа: <b>${escapeHtml(orderTime(o.created_at))}</b></p>
- <p>Телефон: <a href="tel:${escapeHtml(o.phone)}">${escapeHtml(o.phone)}</a></p>
- <p>Статус: ${escapeHtml(statusNames[o.status]||o.status)}</p>
- <details class="detail"><summary>Подробности заказа</summary>
- <p>Email: ${escapeHtml(o.email||"—")}</p><p>Адрес: ${escapeHtml(o.delivery_address||"—")}</p>
+ $("orders").innerHTML=rows.map(o=>`<article class="order"><div><h3>Заказ · ${escapeHtml(o.customer_name)}</h3><p><b>${escapeHtml(money(o.total))}</b></p>
+ <p>Дата заказа: <b>${escapeHtml(orderDate(o.created_at))}</b></p><p>Время заказа: <b>${escapeHtml(orderTime(o.created_at))}</b></p>
+ <p>Телефон: <a href="tel:${escapeHtml(o.phone)}">${escapeHtml(o.phone)}</a></p><p>Статус: ${escapeHtml(statusNames[o.status]||o.status)}</p>
+ <details class="detail"><summary>Подробности заказа</summary><p>Email: ${escapeHtml(o.email||"—")}</p><p>Адрес: ${escapeHtml(o.delivery_address||"—")}</p>
  <p>Комментарий: ${escapeHtml(o.comment||"—")}</p><p><b>Товары:</b>\n${escapeHtml(itemsText(o.items))}</p><p class="muted">ID: ${escapeHtml(o.id)}</p></details></div>
- <div><label class="muted" for="s-${escapeHtml(o.id)}">Изменить статус</label><select id="s-${escapeHtml(o.id)}" data-order="${escapeHtml(o.id)}">
- ${Object.entries(statusNames).map(([k,v])=>`<option value="${k}" ${o.status===k?"selected":""}>${v}</option>`).join("")}</select></div>
- </article>`).join("");
+ <div><label class="muted" for="s-${escapeHtml(o.id)}">Изменить статус</label><select id="s-${escapeHtml(o.id)}" data-order="${escapeHtml(o.id)}">${Object.entries(statusNames).map(([k,v])=>`<option value="${k}" ${o.status===k?"selected":""}>${v}</option>`).join("")}</select></div></article>`).join("");
  document.querySelectorAll("[data-order]").forEach(sel=>sel.addEventListener("change",()=>updateStatus(sel.dataset.order,sel.value,sel)));
 }
 async function updateStatus(id,status,select){
- select.disabled=true;
- const {error}=await db.from("orders").update({status}).eq("id",id);
- select.disabled=false;
+ select.disabled=true;const {error}=await db.from("orders").update({status}).eq("id",id);select.disabled=false;
  if(error){msg($("dashMsg"),"Не удалось изменить статус: "+error.message);const old=allOrders.find(o=>o.id===id);if(old)select.value=old.status;return}
- const old=allOrders.find(o=>o.id===id);if(old)old.status=status;
- msg($("dashMsg"),"Статус заказа обновлён.","success");
- $("totalCount").textContent=allOrders.length;
- $("newCount").textContent=allOrders.filter(x=>x.status==="new").length;
- $("progressCount").textContent=allOrders.filter(x=>x.status==="in_progress"||x.status==="confirmed").length;
- $("doneCount").textContent=allOrders.filter(x=>x.status==="completed").length;
- renderOrders();
+ const old=allOrders.find(o=>o.id===id);if(old)old.status=status;msg($("dashMsg"),"Статус заказа обновлён.","success");
+ $("totalCount").textContent=allOrders.length;$("newCount").textContent=allOrders.filter(x=>x.status==="new").length;
+ $("progressCount").textContent=allOrders.filter(x=>x.status==="in_progress"||x.status==="confirmed").length;$("doneCount").textContent=allOrders.filter(x=>x.status==="completed").length;renderOrders();
 }
+function typeName(t){return t==="plant"?"Растение":t==="service"?"Услуга":"Товар"}
+async function loadCatalog(){
+ $("catalogList").innerHTML='<p class="muted">Загружаем каталог…</p>';msg($("catalogMsg"),"");
+ const {data,error}=await db.from("catalog_items").select("id,item_type,name,description,price,price_type,unit,availability,image_url,is_published,sort_order").order("sort_order",{ascending:true}).order("name",{ascending:true});
+ if(error){$("catalogList").innerHTML="";msg($("catalogMsg"),"Ошибка загрузки каталога: "+error.message);return}
+ catalogItems=data||[];renderCatalog();
+}
+function renderCatalog(){
+ const q=$("catalogSearch").value.trim().toLowerCase(),t=$("typeFilter").value;
+ const rows=catalogItems.filter(x=>(!t||x.item_type===t)&&(!q||x.name.toLowerCase().includes(q)));
+ if(!rows.length){$("catalogList").innerHTML='<p class="muted">Позиций не найдено.</p>';return}
+ $("catalogList").innerHTML=rows.map(x=>`<article class="item">
+ ${x.image_url?`<img class="thumb" src="${escapeHtml(x.image_url)}" alt="">`:'<div class="thumb"></div>'}
+ <div><h3>${escapeHtml(x.name)}</h3><p class="muted">${typeName(x.item_type)} · ${x.is_published?"Опубликовано":"Скрыто"} · ${x.availability==="available"?"Доступно":"Нет в наличии"}</p>
+ <p><b>${x.price==null?"Цена по запросу":(x.price_type==="from"?"от ":"")+escapeHtml(money(x.price))}</b> ${escapeHtml(x.unit||"")}</p><p>${escapeHtml(x.description||"")}</p></div>
+ <div class="actions"><button class="secondary" data-edit="${x.id}">Изменить</button><button class="danger" data-delete="${x.id}">Удалить</button></div></article>`).join("");
+ document.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editItem(b.dataset.edit)));
+ document.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",()=>deleteItem(b.dataset.delete)));
+}
+function openEditor(item=null){
+ $("editor").classList.remove("hidden");$("editorTitle").textContent=item?"Редактировать позицию":"Новая позиция";
+ $("itemId").value=item?.id||"";$("itemType").value=item?.item_type||"plant";$("itemName").value=item?.name||"";
+ $("itemDescription").value=item?.description||"";$("itemPrice").value=item?.price??"";$("priceType").value=item?.price_type||"fixed";
+ $("itemUnit").value=item?.unit||"";$("availability").value=item?.availability||"available";$("isPublished").checked=item?!!item.is_published:true;
+ $("currentImage").value=item?.image_url||"";$("itemImage").value="";
+ if(item?.image_url){$("imagePreview").src=item.image_url;$("imagePreview").classList.remove("hidden")}else{$("imagePreview").removeAttribute("src");$("imagePreview").classList.add("hidden")}
+ msg($("formMsg"),"");$("editor").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function editItem(id){const item=catalogItems.find(x=>x.id===id);if(item)openEditor(item)}
+async function uploadImage(file){
+ const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+ const path=`catalog/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+ const {error}=await db.storage.from("catalog-images").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+ if(error)throw error;
+ const {data}=db.storage.from("catalog-images").getPublicUrl(path);return data.publicUrl;
+}
+async function saveCatalogItem(event){
+ event.preventDefault();const button=$("saveItem");button.disabled=true;msg($("formMsg"),"Сохраняем…","muted");
+ try{
+  let imageUrl=$("currentImage").value;
+  const file=$("itemImage").files[0];if(file)imageUrl=await uploadImage(file);
+  const priceValue=$("itemPrice").value;
+  const payload={item_type:$("itemType").value,name:$("itemName").value.trim(),description:$("itemDescription").value.trim()||null,
+   price:priceValue===""?null:Number(priceValue),price_type:$("priceType").value,unit:$("itemUnit").value.trim()||null,
+   availability:$("availability").value,image_url:imageUrl||null,is_published:$("isPublished").checked,updated_at:new Date().toISOString()};
+  if(!payload.name)throw new Error("Укажите название позиции.");
+  const id=$("itemId").value;let result;
+  if(id)result=await db.from("catalog_items").update(payload).eq("id",id);
+  else {payload.sort_order=catalogItems.length?Math.max(...catalogItems.map(x=>Number(x.sort_order)||0))+1:0;result=await db.from("catalog_items").insert(payload)}
+  if(result.error)throw result.error;
+  msg($("formMsg"),"Сохранено.","success");$("editor").classList.add("hidden");await loadCatalog();
+ }catch(e){msg($("formMsg"),"Не удалось сохранить: "+e.message)}
+ finally{button.disabled=false}
+}
+async function deleteItem(id){
+ const item=catalogItems.find(x=>x.id===id);if(!item)return;
+ if(!confirm(`Удалить позицию «${item.name}»? Это действие нельзя отменить.`))return;
+ const {error}=await db.from("catalog_items").delete().eq("id",id);
+ if(error){msg($("catalogMsg"),"Не удалось удалить: "+error.message);return}
+ msg($("catalogMsg"),"Позиция удалена.","success");await loadCatalog();
+}
+// Управление портфолио
+async function uploadPortfolioFile(file, folder="projects"){
+ if(!file || !["image/jpeg","image/png","image/webp"].includes(file.type)) throw new Error("Можно загружать только JPG, PNG или WEBP.");
+ const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+ const path=`${folder}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+ const {error}=await db.storage.from("portfolio-images").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+ if(error)throw error;
+ return db.storage.from("portfolio-images").getPublicUrl(path).data.publicUrl;
+}
+async function loadPortfolio(){
+ $("portfolioList").innerHTML='<p class="muted">Загружаем проекты…</p>';msg($("portfolioMsg"),"");
+ const {data,error}=await db.from("portfolio_projects").select("id,title,description,cover_image_url,is_published,sort_order,created_at,updated_at").order("sort_order",{ascending:true}).order("created_at",{ascending:false});
+ if(error){$("portfolioList").innerHTML="";msg($("portfolioMsg"),"Ошибка загрузки портфолио: "+error.message);return}
+ portfolioProjects=data||[];await renderPortfolio();
+}
+async function renderPortfolio(){
+ const q=$("portfolioSearch").value.trim().toLowerCase();const rows=portfolioProjects.filter(x=>!q||x.title.toLowerCase().includes(q));
+ if(!rows.length){$("portfolioList").innerHTML='<p class="muted">Проектов пока нет.</p>';return}
+ const ids=rows.map(x=>x.id);let imagesByProject={};
+ if(ids.length){const {data,error}=await db.from("portfolio_images").select("id,project_id,image_url,alt_text,sort_order").in("project_id",ids).order("sort_order",{ascending:true});if(error){msg($("portfolioMsg"),"Не удалось загрузить фотографии проектов: "+error.message);return}(data||[]).forEach(im=>(imagesByProject[im.project_id]??=[]).push(im));}
+ $("portfolioList").innerHTML=rows.map(x=>`<article class="project">
+ ${x.cover_image_url?`<img class="project-cover" src="${escapeHtml(x.cover_image_url)}" alt="">`:'<div class="project-cover"></div>'}
+ <div><h3>${escapeHtml(x.title)}</h3><p class="muted">${x.is_published?"Опубликован":"Скрыт"}</p><p>${escapeHtml(x.description||"")}</p>
+ <div class="actions"><button class="secondary" data-project-edit="${escapeHtml(x.id)}">Изменить</button><button class="danger" data-project-delete="${escapeHtml(x.id)}">Удалить</button></div>
+ <div class="project-tools"><label class="muted">Добавить фото <input type="file" accept="image/png,image/jpeg,image/webp" multiple data-project-upload="${escapeHtml(x.id)}"></label></div>
+ <div class="gallery">${(imagesByProject[x.id]||[]).map(im=>`<figure><img src="${escapeHtml(im.image_url)}" alt="${escapeHtml(im.alt_text||x.title)}"><button type="button" class="danger" data-image-delete="${escapeHtml(im.id)}">Удалить фото</button></figure>`).join("")}</div>
+ </div></article>`).join("");
+ document.querySelectorAll("[data-project-edit]").forEach(b=>b.addEventListener("click",()=>editProject(b.dataset.projectEdit)));
+ document.querySelectorAll("[data-project-delete]").forEach(b=>b.addEventListener("click",()=>deleteProject(b.dataset.projectDelete)));
+ document.querySelectorAll("[data-image-delete]").forEach(b=>b.addEventListener("click",()=>deletePortfolioImage(b.dataset.imageDelete)));
+ document.querySelectorAll("[data-project-upload]").forEach(inp=>inp.addEventListener("change",()=>addProjectImages(inp.dataset.projectUpload,inp.files,inp)));
+}
+function openProjectEditor(project=null){
+ $("projectEditor").classList.remove("hidden");$("projectEditorTitle").textContent=project?"Редактировать проект":"Новый проект";
+ $("projectId").value=project?.id||"";$("projectTitle").value=project?.title||"";$("projectDescription").value=project?.description||"";
+ $("projectCurrentCover").value=project?.cover_image_url||"";$("projectCover").value="";$("projectPhotos").value="";$("projectPublished").checked=project?!!project.is_published:true;
+ if(project?.cover_image_url){$("projectCoverPreview").src=project.cover_image_url;$("projectCoverPreview").classList.remove("hidden")}else{$("projectCoverPreview").removeAttribute("src");$("projectCoverPreview").classList.add("hidden")}
+ msg($("projectFormMsg"),"");$("projectEditor").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function editProject(id){const project=portfolioProjects.find(x=>x.id===id);if(project)openProjectEditor(project)}
+async function saveProject(event){
+ event.preventDefault();const button=$("saveProject");button.disabled=true;msg($("projectFormMsg"),"Сохраняем проект…","muted");
+ try{
+  const title=$("projectTitle").value.trim();if(!title)throw new Error("Укажите название проекта.");
+  let cover=$("projectCurrentCover").value;const coverFile=$("projectCover").files[0];if(coverFile)cover=await uploadPortfolioFile(coverFile,"covers");
+  const payload={title,description:$("projectDescription").value.trim()||null,cover_image_url:cover||null,is_published:$("projectPublished").checked,updated_at:new Date().toISOString()};
+  const id=$("projectId").value;let result;
+  if(id)result=await db.from("portfolio_projects").update(payload).eq("id",id);
+  else{payload.sort_order=portfolioProjects.length?Math.max(...portfolioProjects.map(x=>Number(x.sort_order)||0))+1:0;result=await db.from("portfolio_projects").insert(payload).select("id").single();}
+  if(result.error)throw result.error;const projectId=id||result.data.id;
+  const files=Array.from($("projectPhotos").files||[]);
+  for(const file of files){const url=await uploadPortfolioFile(file,"photos");const {error}=await db.from("portfolio_images").insert({project_id:projectId,image_url:url,alt_text:title,sort_order:Date.now()});if(error)throw error;}
+  msg($("projectFormMsg"),"Проект сохранён.","success");$("projectEditor").classList.add("hidden");await loadPortfolio();
+ }catch(e){msg($("projectFormMsg"),"Не удалось сохранить: "+e.message)}finally{button.disabled=false}
+}
+async function addProjectImages(projectId,fileList,input){
+ const files=Array.from(fileList||[]);if(!files.length)return;input.disabled=true;msg($("portfolioMsg"),"Загружаем фотографии…","muted");
+ try{const project=portfolioProjects.find(x=>x.id===projectId);for(const file of files){const url=await uploadPortfolioFile(file,"photos");const {error}=await db.from("portfolio_images").insert({project_id:projectId,image_url:url,alt_text:project?.title||"Фото проекта",sort_order:Date.now()});if(error)throw error;}msg($("portfolioMsg"),"Фотографии добавлены.","success");await loadPortfolio();}
+ catch(e){msg($("portfolioMsg"),"Не удалось добавить фото: "+e.message)}finally{input.disabled=false;input.value=""}
+}
+async function deletePortfolioImage(id){if(!confirm("Удалить эту фотографию из проекта?"))return;const {error}=await db.from("portfolio_images").delete().eq("id",id);if(error){msg($("portfolioMsg"),"Не удалось удалить фото: "+error.message);return}msg($("portfolioMsg"),"Фотография удалена.","success");await loadPortfolio()}
+async function deleteProject(id){const project=portfolioProjects.find(x=>x.id===id);if(!project||!confirm(`Удалить проект «${project.title}» и все его фотографии из списка?`))return;
+ const {error:imagesError}=await db.from("portfolio_images").delete().eq("project_id",id);if(imagesError){msg($("portfolioMsg"),"Не удалось удалить фотографии проекта: "+imagesError.message);return}
+ const {error}=await db.from("portfolio_projects").delete().eq("id",id);if(error){msg($("portfolioMsg"),"Не удалось удалить проект: "+error.message);return}msg($("portfolioMsg"),"Проект удалён.","success");await loadPortfolio();
+}
+
 $("loginBtn").addEventListener("click",async()=>{
- const email=$("email").value.trim(),password=$("password").value;
- if(!email||!password){msg($("loginMsg"),"Введите почту и пароль.");return}
+ const email=$("email").value.trim(),password=$("password").value;if(!email||!password){msg($("loginMsg"),"Введите почту и пароль.");return}
  $("loginBtn").disabled=true;msg($("loginMsg"),"Выполняется вход…","muted");
- const {data,error}=await db.auth.signInWithPassword({email,password});
- $("loginBtn").disabled=false;
- if(error){msg($("loginMsg"),"Не удалось войти: "+error.message);return}
- msg($("loginMsg"),"","success");await showSession(data.session);
+ const {data,error}=await db.auth.signInWithPassword({email,password});$("loginBtn").disabled=false;
+ if(error){msg($("loginMsg"),"Не удалось войти: "+error.message);return}msg($("loginMsg"),"","success");await showSession(data.session);
 });
 $("logout").addEventListener("click",async()=>{await db.auth.signOut();await showSession(null)});
-$("refresh").addEventListener("click",loadOrders);
-$("search").addEventListener("input",renderOrders);$("filter").addEventListener("change",renderOrders);
-db.auth.getSession().then(({data})=>showSession(data.session));
-db.auth.onAuthStateChange((_event,session)=>{if(!session)showSession(null)});
+$("refresh").addEventListener("click",loadOrders);$("search").addEventListener("input",renderOrders);$("filter").addEventListener("change",renderOrders);
+$("newItem").addEventListener("click",()=>openEditor());$("cancelEdit").addEventListener("click",()=>$("editor").classList.add("hidden"));
+$("itemForm").addEventListener("submit",saveCatalogItem);$("catalogRefresh").addEventListener("click",loadCatalog);
+$("catalogSearch").addEventListener("input",renderCatalog);$("typeFilter").addEventListener("change",renderCatalog);
+$("newProject").addEventListener("click",()=>openProjectEditor());$("cancelProject").addEventListener("click",()=>$("projectEditor").classList.add("hidden"));
+$("projectForm").addEventListener("submit",saveProject);$("portfolioRefresh").addEventListener("click",loadPortfolio);$("portfolioSearch").addEventListener("input",renderPortfolio);
+$("projectCover").addEventListener("change",()=>{const f=$("projectCover").files[0];if(f){$("projectCoverPreview").src=URL.createObjectURL(f);$("projectCoverPreview").classList.remove("hidden")}});
+$("itemImage").addEventListener("change",()=>{const f=$("itemImage").files[0];if(f){$("imagePreview").src=URL.createObjectURL(f);$("imagePreview").classList.remove("hidden")}});
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+ $("ordersTab").classList.toggle("hidden",b.dataset.tab!=="ordersTab");$("catalogTab").classList.toggle("hidden",b.dataset.tab!=="catalogTab");$("portfolioTab").classList.toggle("hidden",b.dataset.tab!=="portfolioTab");if(b.dataset.tab==="portfolioTab")loadPortfolio();
+}));
+db.auth.getSession().then(({data})=>showSession(data.session));db.auth.onAuthStateChange((_event,session)=>{if(!session)showSession(null)});
 </script>
 </body>
 </html>
