@@ -252,6 +252,20 @@ function openProjectEditor(project=null){
  msg($("projectFormMsg"),"");$("projectEditor").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function editProject(id){const project=portfolioProjects.find(x=>x.id===id);if(project)openProjectEditor(project)}
+
+// Следующий sort_order для фотографий проекта: только небольшие целые числа,
+// потому что в Supabase столбец sort_order имеет тип integer.
+async function nextPortfolioImageOrder(projectId){
+ const {data,error}=await db.from("portfolio_images")
+  .select("sort_order")
+  .eq("project_id",projectId)
+  .order("sort_order",{ascending:false})
+  .limit(1)
+  .maybeSingle();
+ if(error)throw error;
+ return (Number(data?.sort_order)||0)+1;
+}
+
 async function saveProject(event){
  event.preventDefault();const button=$("saveProject");button.disabled=true;msg($("projectFormMsg"),"Сохраняем проект…","muted");
  try{
@@ -261,16 +275,48 @@ async function saveProject(event){
   const id=$("projectId").value;let result;
   if(id)result=await db.from("portfolio_projects").update(payload).eq("id",id);
   else{payload.sort_order=portfolioProjects.length?Math.max(...portfolioProjects.map(x=>Number(x.sort_order)||0))+1:0;result=await db.from("portfolio_projects").insert(payload).select("id").single();}
-  if(result.error)throw result.error;const projectId=id||result.data.id;
+  if(result.error)throw result.error;
+  const projectId=id||result.data.id;
   const files=Array.from($("projectPhotos").files||[]);
-  for(const file of files){const url=await uploadPortfolioFile(file,"photos");const {error}=await db.from("portfolio_images").insert({project_id:projectId,image_url:url,alt_text:title,sort_order:Date.now()});if(error)throw error;}
+  let nextOrder=await nextPortfolioImageOrder(projectId);
+  for(const file of files){
+   const url=await uploadPortfolioFile(file,"photos");
+   const {error}=await db.from("portfolio_images").insert({
+    project_id:projectId,
+    image_url:url,
+    alt_text:title,
+    sort_order:nextOrder++
+   });
+   if(error)throw error;
+  }
   msg($("projectFormMsg"),"Проект сохранён.","success");$("projectEditor").classList.add("hidden");await loadPortfolio();
  }catch(e){msg($("projectFormMsg"),"Не удалось сохранить: "+e.message)}finally{button.disabled=false}
 }
 async function addProjectImages(projectId,fileList,input){
- const files=Array.from(fileList||[]);if(!files.length)return;input.disabled=true;msg($("portfolioMsg"),"Загружаем фотографии…","muted");
- try{const project=portfolioProjects.find(x=>x.id===projectId);for(const file of files){const url=await uploadPortfolioFile(file,"photos");const {error}=await db.from("portfolio_images").insert({project_id:projectId,image_url:url,alt_text:project?.title||"Фото проекта",sort_order:Date.now()});if(error)throw error;}msg($("portfolioMsg"),"Фотографии добавлены.","success");await loadPortfolio();}
- catch(e){msg($("portfolioMsg"),"Не удалось добавить фото: "+e.message)}finally{input.disabled=false;input.value=""}
+ const files=Array.from(fileList||[]);
+ if(!files.length)return;
+ input.disabled=true;msg($("portfolioMsg"),"Загружаем фотографии…","muted");
+ try{
+  const project=portfolioProjects.find(x=>x.id===projectId);
+  let nextOrder=await nextPortfolioImageOrder(projectId);
+  for(const file of files){
+   const url=await uploadPortfolioFile(file,"photos");
+   const {error}=await db.from("portfolio_images").insert({
+    project_id:projectId,
+    image_url:url,
+    alt_text:project?.title||"Фото проекта",
+    sort_order:nextOrder++
+   });
+   if(error)throw error;
+  }
+  msg($("portfolioMsg"),"Фотографии добавлены.","success");
+  await loadPortfolio();
+ }catch(e){
+  msg($("portfolioMsg"),"Не удалось добавить фото: "+e.message);
+ }finally{
+  input.disabled=false;
+  input.value="";
+ }
 }
 async function deletePortfolioImage(id){if(!confirm("Удалить эту фотографию из проекта?"))return;const {error}=await db.from("portfolio_images").delete().eq("id",id);if(error){msg($("portfolioMsg"),"Не удалось удалить фото: "+error.message);return}msg($("portfolioMsg"),"Фотография удалена.","success");await loadPortfolio()}
 async function deleteProject(id){const project=portfolioProjects.find(x=>x.id===id);if(!project||!confirm(`Удалить проект «${project.title}» и все его фотографии из списка?`))return;
